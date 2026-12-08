@@ -811,7 +811,46 @@ const HD={};`你|亻 nhân đứng (người)|Người 亻 đứng trước mặ
 非|非 phi (không phải)
 题|页 hiệt (trang)
 食|食 thực (ăn)
-饺|饣 thực (ăn)`.split('\n').forEach(l=>{const[c,...r]=l.split('|');HD[c]=r.join('|')});
+饺|饣 thực (ăn)
+为|丶 chủ (dấu chấm)
+主|丶 chủ (dấu chấm)
+会|人 nhân (người)
+位|亻 nhân đứng (người)
+健|亻 nhân đứng (người)
+务|力 lực (sức)
+勺|勹 bao (bao bọc)
+味|口 khẩu (miệng)
+因|囗 vi (bao quanh)
+尝|小 tiểu (nhỏ)
+康|广 nghiễm (mái nhà)
+怎|心 tâm (tim)
+料|斗 đẩu (cái đấu)
+最|日 nhật (mặt trời)
+条|木 mộc (cây)
+样|木 mộc (cây)
+汤|氵 thủy (nước)
+炒|火 hỏa (lửa)
+片|片 phiến (mảnh)
+猜|犭 khuyển (chó)
+猪|犭 khuyển (chó)
+甜|甘 cam (ngọt)
+用|用 dụng (dùng)
+白|白 bạch (trắng)
+碗|石 thạch (đá)
+种|禾 hòa (lúa)
+筷|⺮ trúc (tre)
+米|米 mễ (gạo)
+素|糸 mịch (sợi tơ)
+肉|肉 nhục (thịt)
+虾|虫 trùng (côn trùng)
+辣|辛 tân (cay)
+远|辶 sước (bước đi)
+面|面 diện (mặt)
+饮|饣 thực (ăn)
+饱|饣 thực (ăn)
+饿|饣 thực (ăn)
+香|香 hương (thơm)
+鸡|鸟 điểu (chim)`.split('\n').forEach(l=>{const[c,...r]=l.split('|');HD[c]=r.join('|')});
 
 let WL=[];
 function hn(){WL=V.filter((v,i)=>EX[v.h]&&V.findIndex(x=>x.h==v.h)==i);$('#view').innerHTML=`<div class="wg">${WL.map((v,i)=>`<button class="wt" onclick="op(${i})"><span class="wh${v.h.length>2?' s':''}">${v.h}</span><span class="wp">${v.p}</span></button>`).join('')}</div><div id="md"></div>`}
@@ -956,11 +995,11 @@ const RD=[{t:'Bài khóa 1',L:`马克：喂，杰希，是我，马克。
 马克：当然去！还有谁啊？
 杰希：平田、朱迪、金志英，他们都已经知道了，还有阿里，我还没问他。
 马克：没事儿，明天下午我和阿里去看电影，我告诉他。
-杰希：好的，下周六见！`,Q:`刚才杰希打电话的时候，马克在做什么？|他正在洗澡|他正在看电影|他正在写作业|他正在等电话
-杰希为什么给马克打电话？|下周六是莉莉的生日，请马克去饭店吃饭|想告诉马克明天去看电影|想问马克作业|想请马克去机场
-平田和朱迪知道莉莉过生日的事儿吗？|知道，他们已经知道了|不知道，杰希还没告诉他们|不知道，他们没有时间|不知道，他们不去
-阿里知道莉莉过生日的事儿吗？|不知道，杰希还没问他|知道，他已经知道了|知道，马克已经告诉他了|不知道，他不想去
-马克为什么说“没事儿”？|因为明天下午他和阿里去看电影，可以告诉阿里|因为他不想去饭店|因为他已经知道了|因为他有事儿，不能去`},
+杰希：好的，下周六见！`,Q:`刚才杰希打电话的时候，马克在做什么？|他正在洗澡|他正在看电影,他正在写作业,他正在等电话
+杰希为什么给马克打电话？|下周六是莉莉的生日，请马克去饭店吃饭|想告诉马克明天去看电影,想问马克作业,想请马克去机场
+平田和朱迪知道莉莉过生日的事儿吗？|知道，他们已经知道了|不知道，杰希还没告诉他们,不知道，他们没有时间,不知道，他们不去
+阿里知道莉莉过生日的事儿吗？|不知道，杰希还没问他|知道，他已经知道了,知道，马克已经告诉他了,不知道，他不想去
+马克为什么说“没事儿”？|因为明天下午他和阿里去看电影，可以告诉阿里|因为他不想去饭店,因为他已经知道了,因为他有事儿，不能去`},
 {t:'Bài khóa 2',L:`杰希：昨天你去打球了吗？我有事儿，没去。
 马克：我也没去，我和阿里去学太极拳了。
 杰希：太极拳是什么？
@@ -974,11 +1013,11 @@ const RD=[{t:'Bài khóa 1',L:`马克：喂，杰希，是我，马克。
 马克：买什么好东西了？
 杰希：我买了三件衣服，他给他父母买了一些中国的茶。
 马克：很开心吧？
-杰希：非常开心！`,Q:`马克和阿里学了几次太极拳？|两次|一次|三次|五次
-杰希学了几次太极拳？|他还没学，他想学|学了一次|学了两次|学了三次
-杰希昨天为什么没去打球？|因为他有事儿，去了一趟机场|因为他去学太极拳了|因为他在洗澡|因为他在写作业
-杰希和他的朋友昨天在食堂做了什么？|吃了饺子|打了太极拳|看了电影|买了茶
-谁给他父母买了中国的茶？|杰希的朋友|杰希|马克|阿里`}];
+杰希：非常开心！`,Q:`马克和阿里学了几次太极拳？|两次|一次,三次,五次
+杰希学了几次太极拳？|他还没学，他想学|学了一次,学了两次,学了三次
+杰希昨天为什么没去打球？|因为他有事儿，去了一趟机场|因为他去学太极拳了,因为他在洗澡,因为他在写作业
+杰希和他的朋友昨天在食堂做了什么？|吃了饺子|打了太极拳,看了电影,买了茶
+谁给他父母买了中国的茶？|杰希的朋友|杰希,马克,阿里`}];
 const RP=[`Wèi, Jiéxī, shì wǒ, Mǎkè.
 Mǎkè a, wǒ zhèngzài děng nǐ de diànhuà.
 Bù hǎoyìsi, gāngcái nǐ gěi wǒ dǎ diànhuà de shíhou, wǒ zhèngzài xǐzǎo. Yǒu shénme shìr ma?
@@ -1155,6 +1194,354 @@ DATA['1.0'].PH=phd(`喂，你好|wèi, nǐ hǎo|alo, xin chào
 请开门|qǐng kāi mén|xin hãy mở cửa
 开门|kāi mén|mở cửa
 大门|dàmén|cổng chính`);
+DATA['1.1']=(()=>{
+const V=`1|饭馆儿|fànguǎnr|danh.|nhà hàng, quán ăn|一家饭馆儿
+2|服务员|fúwùyuán|danh.|nhân viên phục vụ|一位服务员；叫服务员
+2|~员|yuán|danh.|người làm công việc nào đó|售货员；店员
+3|位|wèi|lượng.|lượng từ dùng cho người, dùng với người lớn tuổi hoặc cấp trên để thể hiện sự kính trọng|一位老师
+4|点菜|diǎn cài|động.|gọi món|点一个菜
+4|点|diǎn|động.|gọi, chọn|点饺子
+5|味道|wèidào|danh.|vị, mùi vị|味道很好
+5|味儿|wèir|danh.|vị, mùi vị|什么味儿
+6|辣|là|tính.|cay|辣味儿
+7|里面|lǐmiàn|danh.|bên trong|学校里面；菜里面
+8|肉|ròu|danh.|thịt|吃肉；鸡肉
+8|肉的|ròude||món có thịt|肉的很好吃
+9|爱|ài|động.|yêu, thích|爱吃辣；爱玩儿
+10|尝|cháng|động.|nếm, thử|尝尝；尝一下
+11|素的|sùde||món chay, món rau|他喜欢吃素的
+11|素|sù|danh.|rau, món chay|吃素；素菜
+12|别|bié|phó.|đừng, chớ|别吃辣的；别说
+13|放|fàng|động.|thêm vào, cho vào, đặt vào|放香菜；放糖
+14|香菜|xiāngcài|danh.|rau mùi, ngò rí|不吃香菜
+14|香|xiāng|tính.|thơm, thơm ngon|饭菜的香味儿
+15|门口|ménkǒu|danh.|cửa ra vào, cổng, trước cửa|学校门口；家门口
+16|炒饭|chǎofàn|danh.|cơm chiên|吃炒饭
+16|炒|chǎo|động.|xào, rang, chiên|炒菜
+16|米饭|mǐfàn|danh.|cơm trắng|一碗米饭
+17|远|yuǎn|tính.|xa|有点儿远；太远了
+18|种|zhǒng|lượng.|loại|一种颜色
+19|鸡蛋|jīdàn|danh.|trứng gà|一个鸡蛋；吃鸡蛋
+20|猪肉|zhūròu|danh.|thịt lợn|爱吃猪肉
+21|主食|zhǔshí|danh.|món chính, lương thực chính như cơm, mì, bánh mì|吃什么主食？
+22|碗|wǎn|danh.|bát|一碗米饭
+23|面条儿|miàntiáor|danh.|mì sợi|一碗面条儿；吃面条儿
+24|不太|bú tài|phó.|không quá, không được... lắm|不太好；不太会
+25|会|huì|động.|biết, có thể, có khả năng|会游泳；会说中文
+26|用|yòng|động.|dùng, sử dụng|用筷子；用电脑
+27|筷子|kuàizi|danh.|đũa|一双筷子；会用筷子
+28|两|liǎng|lượng.|lạng, lượng từ chỉ 50 gam|一两米饭
+29|饿|è|tính.|đói|太饿了；饿了
+30|汤|tāng|danh.|canh, súp, nước dùng|喝汤；一碗汤
+31|饮料|yǐnliào|danh.|đồ uống, thức uống|一杯饮料；喝饮料
+32|比|bǐ|giới.|dùng để so sánh sự khác biệt về tính chất và mức độ|西瓜比苹果贵
+33|健康|jiànkāng|tính.|khỏe mạnh, có lợi cho sức khỏe|很健康；不太健康
+34|怎么样|zěnmeyàng|đại.|thế nào, ra sao|身体怎么样；味道怎么样
+35|最|zuì|phó.|nhất|最好吃；最喜欢；最爱
+36|甜|tián|tính.|ngọt|甜的；太甜了；有点儿甜
+37|可是|kěshì|liên.|nhưng, tuy nhiên|可是太贵了；可是我不想去
+38|虾|xiā|danh.|tôm|吃虾；大虾
+39|勺子|sháozi|danh.|thìa, muỗng|用勺子吃饭
+40|好用|hǎoyòng|tính.|dễ dùng, dùng tốt|很好用；好用的笔
+40|好~|hǎo|phó.|đứng trước động từ, biểu thị cách thức khiến người nói cảm thấy hài lòng|好吃；好喝；好看；好学
+41|饱|bǎo|tính.|no|饱了；吃饱了；太饱了
+42|有意思|yǒu yìsi|tính.|thú vị, có ý nghĩa|很有意思；没（有）意思
+43|图片|túpiàn|danh.|hình ảnh, bức ảnh|一张图片
+44|猜|cāi|động.|đoán|猜意思；猜猜
+45|因为|yīnwèi|liên.|bởi vì, vì|因为太贵；因为我有事儿
+46|明白|míngbai|động.|hiểu, rõ|明白这句话的意思；不太明白`.split('\n').map(l=>{const[n,h,p,t,m,e]=l.split('|');return{n,h,p,t,m,e}});
+const F=`请问什么菜＿＿的人多？|点|放,用,炒|Xin hỏi món nào được gọi nhiều?
+几＿＿要点什么菜？|位|种,碗,两|Mấy vị gọi món gì ạ?
+这个菜是什么＿＿的？|味道|饭馆儿,服务员,米饭|Món này có vị gì?
+鱼香肉丝是＿＿的，里面有肉。|辣|远,饿,饱|Thịt heo xào sợi sốt vị cá là món cay, bên trong có thịt.
+我＿＿吃辣的，也爱吃肉。|爱|别,比,最|Tôi thích ăn món cay, cũng thích ăn thịt.
+咱们＿＿这个菜，好不好？|尝尝|放放,炒炒,用用|Chúng ta nếm thử món này nhé, được không?
+你们别＿＿香菜。|放|比,最,饿|Các bạn đừng cho rau mùi.
+我不吃肉，我吃＿＿。|素|远,饱,甜|Tôi không ăn thịt, tôi ăn chay.
+我不太＿＿用筷子。|会|比,最,饱|Tôi không biết dùng đũa lắm.
+我不太饿，要二＿＿饺子吧。|两|碗,位,种|Tôi không đói lắm, lấy hai lạng sủi cảo thôi.
+汤＿＿饮料健康。|比|最,会,别|Canh tốt cho sức khỏe hơn đồ uống.
+我觉得饺子＿＿好吃了。|最|比,会,别|Tôi thấy sủi cảo ngon nhất.
+那家饭馆儿有点儿＿＿，我们不去了。|远|甜,饿,饱|Quán đó hơi xa, chúng ta không đi nữa.
+我已经＿＿了，不吃了。|饱|甜,远,辣|Tôi no rồi, không ăn nữa.
+老师，我不太＿＿这句话的意思。|明白|猜,放,尝|Thưa thầy, em không hiểu lắm ý nghĩa câu này.`.split('\n');
+const G=[
+['几位 và 位','几 + 位','位 là lượng từ dùng cho người, thể hiện sự kính trọng. 几 ở đây không phải câu hỏi thông thường mà hỏi một con số không xác định trong phạm vi từ 2 đến 9.','几位要点什么菜？|Jǐ wèi yào diǎn shénme cài?|Mấy vị gọi món gì ạ?;;两位喝什么？|Liǎng wèi hē shénme?|Hai vị uống gì ạ?;;一位老师|yí wèi lǎoshī|một vị giáo viên','位 dùng để tôn trọng người khác (khách, thầy cô), không dùng cho bản thân: không nói 我是一位学生. Khi số người lớn hơn 9 thường hỏi 多少位.'],
+['Hỏi và nói về món kiêng kỵ','有 + 什么 + 不吃的？；不 + 吃 + [食物]','有什么不吃的 là cách hỏi lịch sự xem khách có món nào không ăn. Trả lời bằng 不 + 吃 + tên món. Muốn nhờ người khác không cho thứ gì thì dùng 别 + V.','几位有什么不吃的？|Jǐ wèi yǒu shénme bù chī de?|Các vị có món gì không ăn ạ?;;金志英不吃香菜。|Jīn Zhìyīng bù chī xiāngcài.|Kim Chí Anh không ăn rau mùi.;;别放香菜，我不吃香菜。|Bié fàng xiāngcài, wǒ bù chī xiāngcài.|Đừng cho rau mùi, tôi không ăn rau mùi.;;我们没有不喜欢吃的。|Wǒmen méiyǒu bù xǐhuan chī de.|Chúng tôi không có món nào không thích.','别 là phó từ “đừng”, đặt trước động từ và dùng để nhắc, yêu cầu người khác; nói về chính mình dùng 不: không nói 我别吃香菜, phải nói 我不吃香菜.'],
+['Hỏi và nói về hương vị','[饭菜] 是 + 什么 + 味道 / 味儿 + 的？；[饭菜] (+味道) + 怎么样？','是什么味道的 hỏi vị cụ thể (cay, ngọt, chua...). 怎么样 hỏi nhận xét chung. Khi trả lời: [饭菜] + 是 + Adj + 的, hoặc [饭菜] + 味道 + 很 + 好.','这个菜是什么味道的？|Zhège cài shì shénme wèidào de?|Món này có vị gì?;;饺子(味道)怎么样？|Jiǎozi (wèidào) zěnmeyàng?|Sủi cảo (vị) thế nào?;;鱼香肉丝是辣的。|Yúxiāng ròusī shì là de.|Thịt heo xào sợi sốt vị cá là món cay.;;炒饭味道很好。|Chǎofàn wèidào hěn hǎo.|Cơm chiên vị rất ngon.','Câu có 什么 hoặc 怎么样 đã là câu hỏi nên không thêm 吗: không nói 味道怎么样吗. Phần trả lời nói vị phải có 是…的 hoặc 很: không nói 鱼香肉丝辣的.'],
+['“的” 字短语','N / đại từ / Adj / V + 的','Thêm 的 vào sau danh từ, đại từ, tính từ, động từ hoặc cụm từ để tạo thành cụm từ chữ 的, có chức năng gần giống danh từ. Khi cả hai bên đều biết nói về cái gì thì có thể lược danh từ phía sau.','我可以看一下你的吗？|Wǒ kěyǐ kàn yíxià nǐ de ma?|Tôi xem cái của bạn một chút được không?;;马克想要一本新的。|Mǎkè xiǎng yào yì běn xīn de.|Mark muốn một cuốn mới.;;我买的在这儿，金志英买的在那儿。|Wǒ mǎi de zài zhèr, Jīn Zhìyīng mǎi de zài nàr.|Cái tôi mua ở đây, cái Kim Chí Anh mua ở kia.;;我爱吃辣的。|Wǒ ài chī là de.|Tôi thích ăn món cay.','Sau cụm chữ 的 không nhắc lại danh từ đã được thay thế: không nói 莉莉的书的. Khi tính từ làm tân ngữ sau 吃 thì thêm 的: 吃辣的, 吃素的.'],
+['(不) 喜欢 / 爱 + VP / N','(不) 喜欢 / 爱 + VP / N；(不) 喜欢 / 爱 + 吃 + [饭菜] / Adj + 的','Dùng để nói về sở thích và sự không thích. Sau 喜欢 / 爱 có thể là sự vật cụ thể hoặc một việc làm. Bài này dùng để nói về khẩu vị ăn uống.','金志英喜欢中国。|Jīn Zhìyīng xǐhuan Zhōngguó.|Kim Chí Anh thích Trung Quốc.;;金志英爱学汉语。|Jīn Zhìyīng ài xué Hànyǔ.|Kim Chí Anh thích học tiếng Trung.;;马克喜欢吃辣的。|Mǎkè xǐhuan chī là de.|Mark thích ăn món cay.;;阿里不爱喝汤。|Ālǐ bú ài hē tāng.|Ali không thích uống canh.','Phủ định dùng 不 trước 喜欢 / 爱, không dùng 没: không nói 我没喜欢吃辣的. 爱 nhấn mạnh mức độ thích mạnh hơn 喜欢 một chút.'],
+['太 + Adj + 了','太 + Adj + 了','Khi tính từ mang nghĩa tích cực, 太…了 dùng để khen ngợi, có thể biểu thị sự hài lòng. Khi tính từ mang nghĩa tiêu cực, 太…(了) biểu thị người nói cho rằng quá mức hoặc không hài lòng.','太好了！|Tài hǎo le!|Tốt quá!;;这个菜太好吃了！|Zhège cài tài hǎochī le!|Món này ngon quá!;;太贵了！|Tài guì le!|Đắt quá!;;两个菜太少了。|Liǎng gè cài tài shǎo le.|Hai món ít quá.','Người Việt hay dùng 很 cho mọi trường hợp. Khi khen hoặc chê quá mức hãy dùng 太…了, không nói 很太好. Không trộn 太 với 很 trong cùng một câu.'],
+['[建议] (，) 好吗 / 好不好？','[建议] (，) 好吗 / 好不好？','Dùng giọng điệu trao đổi, bàn bạc để hỏi ý kiến người nghe hoặc đưa ra lời đề nghị, mong muốn người nghe chấp nhận.','我们一起去超市，好不好 / 好吗？|Wǒmen yìqǐ qù chāoshì, hǎo bu hǎo / hǎo ma?|Chúng ta cùng đi siêu thị, được không?;;咱们尝尝，好不好？|Zánmen chángchang, hǎo bu hǎo?|Chúng ta nếm thử nhé, được không?;;我再点一个素的，要一个炒荷兰豆，好吗？|Wǒ zài diǎn yí gè sùde, yào yí gè chǎo hélándòu, hǎo ma?|Tôi gọi thêm một món chay, lấy một đĩa đậu Hà Lan xào, được không?','好吗 và 好不好 là hai cách hỏi, không dùng chung: không nói 好不好吗. Câu đề nghị đứng trước, 好吗 / 好不好 đứng cuối câu.'],
+['不太 + Adj / V[tâm lý]','不太 + Adj / V[心理]','Nói rõ thuộc tính của sự vật ở mức độ tương đối thấp. 不太 nhẹ hơn 不, dùng để nói giảm nói tránh.','汉语难吗？——汉字很难，拼音不太难。|Hànyǔ nán ma? — Hànzì hěn nán, pīnyīn bú tài nán.|Tiếng Trung khó không? — Chữ Hán rất khó, pinyin không khó lắm.;;我不太想去。|Wǒ bú tài xiǎng qù.|Tôi không muốn đi lắm.;;我不太喜欢吃包子。|Wǒ bú tài xǐhuan chī bāozi.|Tôi không thích ăn bánh bao lắm.;;我不太饿，要二两吧。|Wǒ bú tài è, yào èr liǎng ba.|Tôi không đói lắm, lấy hai lạng thôi.','“Không … lắm” dịch là 不太, không dịch thành 不很: không nói 我不很饿. Chú ý 不 đứng trước 太 (thanh 4) đọc thành bú: bú tài.'],
+['会 + V (+N)','会 + V (+N)；不会 + V (+N)','会 biểu thị việc nắm được hoặc có một năng lực nào đó. 不会 + V (+N) biểu thị không có năng lực đó.','你会唱歌吗？|Nǐ huì chànggē ma?|Bạn biết hát không?;;我不会唱歌，我会跳舞。|Wǒ bú huì chànggē, wǒ huì tiàowǔ.|Tôi không biết hát, tôi biết nhảy.;;我不太会用筷子。|Wǒ bú tài huì yòng kuàizi.|Tôi không biết dùng đũa lắm.','Phủ định đặt 不 trước 会: không nói 我会不用筷子. 会 chỉ năng lực học được (biết bơi, biết dùng đũa), khác với khả năng nhất thời.'],
+['a 比 b + Adj / b 没 (有) a + Adj','a 比 b + Adj；b 没 (有) a + Adj','Dùng để so sánh hai sự vật a và b. a 比 b + Adj nói rõ a tương đối cao hơn b. b 没 (有) a + Adj nói rõ b tương đối thấp hơn a, tính từ phía sau thường mang nghĩa tích cực. Phần giống nhau giữa a và b thường được lược bỏ ở vế b.','北京比天津大。|Běijīng bǐ Tiānjīn dà.|Bắc Kinh lớn hơn Thiên Tân.;;天津没有北京大。|Tiānjīn méiyǒu Běijīng dà.|Thiên Tân không lớn bằng Bắc Kinh.;;我的鞋比她的便宜。|Wǒ de xié bǐ tā de piányi.|Giày của tôi rẻ hơn giày của cô ấy.;;汤比饮料健康。|Tāng bǐ yǐnliào jiànkāng.|Canh tốt cho sức khỏe hơn đồ uống.;;面条儿没有饺子好吃。|Miàntiáor méiyǒu jiǎozi hǎochī.|Mì sợi không ngon bằng sủi cảo.','Trước tính từ không dùng 很、非常、太、最、有点儿、不太 hay 不、没(有). Không nói 他比我很大, 他比我不大, 他大比我; chỉ nói 他比我大. Người Việt hay giữ thứ tự “a lớn hơn b” nên nói sai 他大比我.'],
+['最 + Adj / V[tâm lý]','最 + Adj；最 + V[心理] (+ VP / N)','最 biểu thị đứng đầu trong một phạm vi nào đó. Đầu câu thường có từ ngữ biểu thị phạm vi, các đối tượng trong phạm vi so sánh thường không xuất hiện.','(饭店里的菜) 炒鸡蛋最便宜。|(Fàndiàn lǐ de cài) chǎo jīdàn zuì piányi.|(Trong các món của nhà hàng) trứng xào rẻ nhất.;;我最喜欢游泳。|Wǒ zuì xǐhuan yóuyǒng.|Tôi thích bơi nhất.;;我觉得饺子最好吃了。|Wǒ juéde jiǎozi zuì hǎochī le.|Tôi thấy sủi cảo ngon nhất.','最 không đi cùng 很 hay 比 trong cùng một câu: không nói 很最好吃, 饺子比面条儿最好吃. 最 chỉ cần đặt trước tính từ hoặc động từ tâm lý.']];
+const GA=`这个菜我＿＿吃，太好吃了！|爱|别,不太,比|Món này tôi thích ăn, ngon quá!
+我不吃香菜，请＿＿放香菜。|别|比,最,会|Tôi không ăn rau mùi, xin đừng cho rau mùi.
+汤＿＿饮料健康。|比|最,会,别|Canh tốt cho sức khỏe hơn đồ uống.
+炒鸡蛋十块，鱼香肉丝二十二块，炒鸡蛋＿＿便宜。|最|比,不太,会|Trứng xào rẻ nhất.
+我不太＿＿用筷子。|会|比,最,别|Tôi không biết dùng đũa lắm.
+两个菜太少＿＿。|了|的,吗,吧|Hai món ít quá.
+我不＿＿饿，要二两吧。|太|最,比,别|Tôi không đói lắm, lấy hai lạng thôi.
+这个菜是什么味道＿＿？|的|了,吗,吧|Món này có vị gì?
+面条儿没有饺子＿＿。|好吃|比,最,别|Mì sợi không ngon bằng sủi cảo.
+我们去那家饭馆儿吃饭，＿＿？|好不好|太了,不太,没有|Chúng ta đến quán đó ăn nhé, được không?
+阿里爱吃辣＿＿。|的|了,吗,吧|Ali thích ăn món cay.`.split('\n');
+const GB=`他比我大。|Đúng|Đúng cấu trúc a 比 b + Adj.
+他比我很大。|Sai|Trước tính từ trong câu có 比 không dùng 很: 他比我大。
+他大比我。|Sai|比 đứng trước tính từ: 他比我大。
+天津没有北京大。|Đúng|Đúng cấu trúc b 没有 a + Adj.
+面条儿没有饺子好吃。|Đúng|Mì không ngon bằng sủi cảo, dùng 没有 để so sánh.
+我不太饿。|Đúng|不太 + Adj nghĩa là không … lắm.
+我不很饿。|Sai|“Không … lắm” phải nói 不太: 我不太饿。
+我喜欢吃辣的。|Đúng|Tính từ 辣 làm tân ngữ sau 吃 phải thêm 的.
+我别吃香菜。|Sai|别 dùng để nhắc người khác; nói về mình dùng 不: 我不吃香菜。
+你会用筷子吗？|Đúng|会 + V (+N) để hỏi về năng lực.
+我会不用筷子。|Sai|Phủ định đặt 不 trước 会: 我不会用筷子。
+我最喜欢吃鸡蛋。|Đúng|最 + V tâm lý (+ N).
+我很最喜欢吃鸡蛋。|Sai|最 không đi với 很: 我最喜欢吃鸡蛋。
+这个菜味道怎么样吗？|Sai|怎么样 đã là câu hỏi nên không thêm 吗: 这个菜味道怎么样？`.split('\n');
+const GC=`我爱吃辣的，也爱吃肉。|你喜欢吃什么？
+鱼香肉丝是辣的。|鱼香肉丝是什么味道的？
+别放香菜，我不吃香菜。|几位有什么不吃的？
+我不太饿，要二两吧。|您要几两？
+喝饺子汤吧，汤比饮料健康。|两位喝什么？汤还是饮料？
+好啊，我们尝尝。|我们点一个鱼香肉丝，好不好？`.split('\n');
+const RD=[{t:'Bài khóa 1',L:`旁白：马克、阿里和金志英在饭馆儿。
+服务员：几位要点什么菜？
+阿里：请问什么菜点的人多？
+服务员：西红柿炒鸡蛋和鱼香肉丝，留学生一般都喜欢吃。
+马克：西红柿炒鸡蛋我知道，太好吃了，我喜欢。鱼香肉丝是什么味道的？
+服务员：辣的，里面有肉，很好吃。
+阿里：我爱吃辣的，也爱吃肉，咱们尝尝，好不好？
+马克：好啊。三个人，两个菜太少了。金志英，你也点一个吧。
+金志英：我再点一个素的，要一个炒荷兰豆，好吗？
+马克：好啊，这个菜我也爱吃。
+服务员：几位有什么不吃的？
+金志英：别放香菜，我不吃香菜。
+马克、阿里：我们没有不喜欢吃的。`,Q:`他们三个点了几个菜？|三个|两个,四个,一个
+为什么金志英再点一个菜？|因为马克说两个菜太少了|因为她很饿,因为她要请朋友,因为服务员让她点
+鱼香肉丝是什么味道的？|辣的，里面有肉|甜的，里面有鸡蛋,咸的，没有肉,酸的，里面有虾
+金志英点了什么菜？|炒荷兰豆|鱼香肉丝,西红柿炒鸡蛋,糖醋鱼
+金志英不吃什么？|香菜|辣的,肉,鸡蛋
+谁爱吃辣的，也爱吃肉？|阿里|马克,金志英,服务员`},
+{t:'Bài khóa 2',L:`服务员：两位要什么主食？
+平田：我要一碗面条儿。
+朱迪：我不太会用筷子，要饺子吧。
+服务员：您要几两？
+朱迪：我不太饿，要二两吧。
+服务员：两位喝什么？汤还是饮料？
+平田：喝饺子汤吧，汤比饮料健康。
+旁白：吃饭的时候
+平田：饺子味道怎么样？
+朱迪：味道很好，你来一个尝尝。
+平田：啊，面条儿没有饺子好吃。
+朱迪：是啊，我觉得饺子最好吃了。`,Q:`平田要了什么主食？|一碗面条儿|二两饺子,一碗米饭,一碗汤
+朱迪为什么不要面条儿？|因为她不太会用筷子|因为她不饿,因为她不爱吃面条儿,因为面条儿太贵
+朱迪为什么只要二两饺子？|因为她不太饿|因为她不会用筷子,因为饺子太贵,因为她不爱吃饺子
+他们喝了什么？|饺子汤|饮料,茶,牛奶
+平田觉得饺子和面条儿哪个好吃？|饺子|面条儿,都不好吃,不知道`}];
+const RP=[`Mǎkè, Ālǐ hé Jīn Zhìyīng zài fànguǎnr.
+Jǐ wèi yào diǎn shénme cài?
+Qǐngwèn shénme cài diǎn de rén duō?
+Xīhóngshì chǎo jīdàn hé yúxiāng ròusī, liúxuéshēng yìbān dōu xǐhuan chī.
+Xīhóngshì chǎo jīdàn wǒ zhīdào, tài hǎochī le, wǒ xǐhuan. Yúxiāng ròusī shì shénme wèidào de?
+Là de, lǐmiàn yǒu ròu, hěn hǎochī.
+Wǒ ài chī là de, yě ài chī ròu, zánmen chángchang, hǎo bu hǎo?
+Hǎo a. Sān gè rén, liǎng gè cài tài shǎo le. Jīn Zhìyīng, nǐ yě diǎn yí gè ba.
+Wǒ zài diǎn yí gè sùde, yào yí gè chǎo hélándòu, hǎo ma?
+Hǎo a, zhège cài wǒ yě ài chī.
+Jǐ wèi yǒu shénme bù chī de?
+Bié fàng xiāngcài, wǒ bù chī xiāngcài.
+Wǒmen méiyǒu bù xǐhuan chī de.`,`Liǎng wèi yào shénme zhǔshí?
+Wǒ yào yì wǎn miàntiáor.
+Wǒ bú tài huì yòng kuàizi, yào jiǎozi ba.
+Nín yào jǐ liǎng?
+Wǒ bú tài è, yào èr liǎng ba.
+Liǎng wèi hē shénme? Tāng háishi yǐnliào?
+Hē jiǎozi tāng ba, tāng bǐ yǐnliào jiànkāng.
+Chī fàn de shíhou
+Jiǎozi wèidào zěnmeyàng?
+Wèidào hěn hǎo, nǐ lái yí gè chángchang.
+Ā, miàntiáor méiyǒu jiǎozi hǎochī.
+Shì a, wǒ juéde jiǎozi zuì hǎochī le.`].map(x=>x.split('\n'));
+const LI=`几位要点什么菜？|Nhân viên phục vụ hỏi điều gì?|Hỏi khách muốn gọi món gì|Hỏi khách muốn uống gì,Hỏi khách có đói không,Hỏi khách có mang tiền không
+鱼香肉丝是辣的，里面有肉，很好吃。|Món thịt heo xào sợi sốt vị cá có vị gì?|Cay, bên trong có thịt|Ngọt và bên trong có trứng,Chua và bên trong có tôm,Nhạt và bên trong có rau
+别放香菜，我不吃香菜。|Người nói yêu cầu điều gì?|Đừng cho rau mùi|Cho thêm rau mùi,Cho thêm ớt,Đừng cho đường
+我不太会用筷子，要饺子吧。|Vì sao người nói gọi sủi cảo?|Vì không biết dùng đũa lắm|Vì rất thích sủi cảo,Vì mì quá đắt,Vì không đói
+我不太饿，要二两吧。|Người nói gọi bao nhiêu?|Hai lạng|Hai bát,Hai đĩa,Ba lạng
+汤比饮料健康。|Câu này nói gì?|Canh tốt cho sức khỏe hơn đồ uống|Đồ uống ngon hơn canh,Canh đắt hơn đồ uống,Đồ uống tốt cho sức khỏe hơn canh
+面条儿没有饺子好吃。|Người nói thấy món nào ngon hơn?|Sủi cảo|Mì sợi,Hai món như nhau,Không biết
+三个人，两个菜太少了，再点一个吧。|Người nói muốn làm gì?|Gọi thêm một món|Gọi thêm một bát cơm,Đổi sang món khác,Không gọi nữa
+我最喜欢吃糖醋肉，可是我不太喜欢吃鱼。|Người nói thích nhất món nào?|Thịt sốt chua ngọt|Cá sốt chua ngọt,Đậu phụ Nhật Bản,Tôm luộc
+鱼香肉丝二十二块，炒荷兰豆十八块，炒鸡蛋十块，炒鸡蛋最便宜。|Món nào rẻ nhất?|Trứng xào|Thịt heo xào sợi sốt vị cá,Đậu Hà Lan xào,Cơm chiên`.split('\n');
+const S=`请问 什么 菜 点 的 人 多|请问什么菜点的人多？|Xin hỏi món nào được gọi nhiều?|Qǐngwèn shénme cài diǎn de rén duō?
+鱼香肉丝 是 什么 味道 的|鱼香肉丝是什么味道的？|Thịt heo xào sợi sốt vị cá có vị gì?|Yúxiāng ròusī shì shénme wèidào de?
+我 爱 吃 辣 的|我爱吃辣的。|Tôi thích ăn món cay.|Wǒ ài chī là de.
+别 放 香菜|别放香菜。|Đừng cho rau mùi.|Bié fàng xiāngcài.
+我们 没有 不 喜欢 吃 的|我们没有不喜欢吃的。|Chúng tôi không có món nào không thích ăn.|Wǒmen méiyǒu bù xǐhuan chī de.
+我 不 太 会 用 筷子|我不太会用筷子。|Tôi không biết dùng đũa lắm.|Wǒ bú tài huì yòng kuàizi.
+汤 比 饮料 健康|汤比饮料健康。|Canh tốt cho sức khỏe hơn đồ uống.|Tāng bǐ yǐnliào jiànkāng.
+面条儿 没有 饺子 好吃|面条儿没有饺子好吃。|Mì sợi không ngon bằng sủi cảo.|Miàntiáor méiyǒu jiǎozi hǎochī.
+我 觉得 饺子 最 好吃 了|我觉得饺子最好吃了。|Tôi thấy sủi cảo ngon nhất.|Wǒ juéde jiǎozi zuì hǎochī le.
+这个 菜 太 好吃 了|这个菜太好吃了！|Món này ngon quá!|Zhège cài tài hǎochī le!
+我们 一起 去 吃 炒饭 好 不 好|我们一起去吃炒饭，好不好？|Chúng ta cùng đi ăn cơm chiên nhé?|Wǒmen yìqǐ qù chī chǎofàn, hǎo bu hǎo?`.split('\n').map(l=>l.split('|'));
+const EX={};`饭馆儿|我们去那家饭馆儿吃饭吧。|Wǒmen qù nà jiā fànguǎnr chī fàn ba.|Chúng ta đến quán đó ăn cơm đi.
+服务员|服务员，请问有汤吗？|Fúwùyuán, qǐngwèn yǒu tāng ma?|Nhân viên phục vụ ơi, xin hỏi có canh không?
+~员|他在饭店工作，是服务员。|Tā zài fàndiàn gōngzuò, shì fúwùyuán.|Anh ấy làm việc ở nhà hàng, là nhân viên phục vụ.
+位|请问，您几位？|Qǐngwèn, nín jǐ wèi?|Xin hỏi, quý khách đi mấy người ạ?
+点菜|我们先点菜吧。|Wǒmen xiān diǎn cài ba.|Chúng ta gọi món trước đi.
+点|我点一个西红柿炒鸡蛋。|Wǒ diǎn yí gè xīhóngshì chǎo jīdàn.|Tôi gọi một món trứng xào cà chua.
+味道|这个汤的味道有点儿甜。|Zhège tāng de wèidào yǒudiǎnr tián.|Vị của món canh này hơi ngọt.
+味儿|这个菜的味儿不太好。|Zhège cài de wèir bú tài hǎo.|Vị của món này không ngon lắm.
+辣|这个菜太辣了。|Zhège cài tài là le.|Món này cay quá.
+里面|包子里面有肉。|Bāozi lǐmiàn yǒu ròu.|Bên trong bánh bao có thịt.
+肉|我不吃肉，我吃素。|Wǒ bù chī ròu, wǒ chī sù.|Tôi không ăn thịt, tôi ăn chay.
+肉的|这个包子是肉的。|Zhège bāozi shì ròu de.|Bánh bao này là loại nhân thịt.
+爱|我爱吃饺子。|Wǒ ài chī jiǎozi.|Tôi thích ăn sủi cảo.
+尝|你来尝一个吧。|Nǐ lái cháng yí gè ba.|Bạn nếm thử một cái đi.
+素的|我要一个素的。|Wǒ yào yí gè sùde.|Tôi lấy một món chay.
+素|我朋友不吃肉，只吃素。|Wǒ péngyou bù chī ròu, zhǐ chī sù.|Bạn tôi không ăn thịt, chỉ ăn chay.
+别|别给他打电话，他正在洗澡。|Bié gěi tā dǎ diànhuà, tā zhèngzài xǐzǎo.|Đừng gọi điện cho anh ấy, anh ấy đang tắm.
+放|我的咖啡里放了一点儿牛奶。|Wǒ de kāfēi lǐ fàngle yìdiǎnr niúnǎi.|Trong cà phê của tôi đã cho một ít sữa.
+香菜|这个汤里有香菜。|Zhège tāng lǐ yǒu xiāngcài.|Trong món canh này có rau mùi.
+香|这个菜很香。|Zhège cài hěn xiāng.|Món này rất thơm.
+门口|饭馆儿门口有很多人。|Fànguǎnr ménkǒu yǒu hěn duō rén.|Trước cửa quán có rất nhiều người.
+炒饭|我想吃一碗炒饭。|Wǒ xiǎng chī yì wǎn chǎofàn.|Tôi muốn ăn một bát cơm chiên.
+炒|这个菜是用鸡蛋炒的。|Zhège cài shì yòng jīdàn chǎo de.|Món này được xào bằng trứng.
+米饭|我不吃面条儿，我吃米饭。|Wǒ bù chī miàntiáor, wǒ chī mǐfàn.|Tôi không ăn mì, tôi ăn cơm.
+远|那家饭馆儿在学校门口，不远。|Nà jiā fànguǎnr zài xuéxiào ménkǒu, bù yuǎn.|Quán đó ở cổng trường, không xa.
+种|这种茶很好喝。|Zhè zhǒng chá hěn hǎohē.|Loại trà này rất ngon.
+鸡蛋|我早饭吃了两个鸡蛋。|Wǒ zǎofàn chīle liǎng gè jīdàn.|Bữa sáng tôi đã ăn hai quả trứng.
+猪肉|这个饺子里面是猪肉的。|Zhège jiǎozi lǐmiàn shì zhūròu de.|Sủi cảo này nhân thịt lợn.
+主食|我早上的主食是面条儿。|Wǒ zǎoshang de zhǔshí shì miàntiáor.|Món chính buổi sáng của tôi là mì sợi.
+碗|我要两碗汤。|Wǒ yào liǎng wǎn tāng.|Tôi lấy hai bát canh.
+面条儿|这家饭馆儿的面条儿很好吃。|Zhè jiā fànguǎnr de miàntiáor hěn hǎochī.|Mì sợi của quán này rất ngon.
+不太|今天我不太想吃饭。|Jīntiān wǒ bú tài xiǎng chī fàn.|Hôm nay tôi không muốn ăn cơm lắm.
+会|我会做炒饭。|Wǒ huì zuò chǎofàn.|Tôi biết làm cơm chiên.
+用|我用手机给妈妈打电话。|Wǒ yòng shǒujī gěi māma dǎ diànhuà.|Tôi dùng điện thoại gọi cho mẹ.
+筷子|我的筷子在哪儿？|Wǒ de kuàizi zài nǎr?|Đũa của tôi đâu?
+两|这碗米饭有三两。|Zhè wǎn mǐfàn yǒu sān liǎng.|Bát cơm này có ba lạng.
+饿|我早上没吃饭，现在很饿。|Wǒ zǎoshang méi chī fàn, xiànzài hěn è.|Sáng nay tôi chưa ăn, giờ rất đói.
+汤|这个汤很好喝。|Zhège tāng hěn hǎohē.|Món canh này rất ngon.
+饮料|这个饮料有点儿甜。|Zhège yǐnliào yǒudiǎnr tián.|Đồ uống này hơi ngọt.
+比|我的手机比他的贵。|Wǒ de shǒujī bǐ tā de guì.|Điện thoại của tôi đắt hơn của anh ấy.
+健康|这个汤健康吗？|Zhège tāng jiànkāng ma?|Món canh này tốt cho sức khỏe không?
+怎么样|你觉得这个菜怎么样？|Nǐ juéde zhège cài zěnmeyàng?|Bạn thấy món này thế nào?
+最|我们班他最帅。|Wǒmen bān tā zuì shuài.|Trong lớp chúng tôi anh ấy đẹp trai nhất.
+甜|苹果很甜。|Píngguǒ hěn tián.|Táo rất ngọt.
+可是|我很饿，可是我不想吃。|Wǒ hěn è, kěshì wǒ bù xiǎng chī.|Tôi rất đói, nhưng tôi không muốn ăn.
+虾|那家饭馆儿的虾很好吃。|Nà jiā fànguǎnr de xiā hěn hǎochī.|Tôm ở quán đó rất ngon.
+勺子|我要一个勺子。|Wǒ yào yí gè sháozi.|Tôi lấy một cái thìa.
+好用|这个勺子好用吗？|Zhège sháozi hǎoyòng ma?|Cái thìa này dùng có tốt không?
+好~|这个电影好看，你去看看吧。|Zhège diànyǐng hǎokàn, nǐ qù kànkan ba.|Bộ phim này hay, bạn đi xem đi.
+饱|我已经很饱了，不要了。|Wǒ yǐjīng hěn bǎo le, bú yào le.|Tôi no rồi, không lấy nữa.
+有意思|汉语有意思吗？|Hànyǔ yǒu yìsi ma?|Tiếng Trung có thú vị không?
+图片|这张图片是我的家。|Zhè zhāng túpiàn shì wǒ de jiā.|Bức ảnh này là nhà của tôi.
+猜|你猜他是哪国人？|Nǐ cāi tā shì nǎ guó rén?|Bạn đoán xem anh ấy là người nước nào?
+因为|他没来，因为他有事儿。|Tā méi lái, yīnwèi tā yǒu shìr.|Anh ấy không đến vì có việc.
+明白|老师说了两遍，我明白了。|Lǎoshī shuōle liǎng biàn, wǒ míngbai le.|Thầy nói hai lần, tôi hiểu rồi.`.split('\n').forEach(l=>{const[k,...r]=l.split('|');EX[k]=r});
+return{zh:'再点一个素的吧',py:'Zài diǎn yí gè sùde ba',tt:'再点一个素的吧',ttl:`<ruby>第<rt>Dì</rt></ruby><ruby>6<rt>&nbsp;</rt></ruby><ruby>课<rt>kè</rt></ruby> <ruby>再<rt>Zài</rt></ruby><ruby>点<rt>diǎn</rt></ruby><ruby>一<rt>yí</rt></ruby><ruby>个<rt>gè</rt></ruby><ruby>素<rt>sù</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>吧<rt>ba</rt></ruby>`,vi:'Bài 6: Gọi thêm một món chay nữa nhé!',goals:`
+<li>Hỏi về sở thích ăn uống: 喜欢 / 爱 + 吃 + 什么？ 你喜欢吃饺子吗？ 你爱吃辣的吗？</li>
+<li>Hỏi về món kiêng kỵ: 有 + 什么 + 不吃的？ và nói rõ món mình không ăn: 不 + 吃 + [食物].</li>
+<li>Hỏi và nói về hương vị: 是什么味道的？ 怎么样？ 是辣的、味道很好.</li>
+<li>Nói rõ sự yêu thích hoặc không thích: (不) 喜欢 / 爱 + 吃 + [饭菜] / Adj + 的.</li>
+<li>Đưa ra đề nghị, mong đối phương chấp nhận: [建议] (，) 好吗 / 好不好？</li>
+<li>Đánh giá mức độ thấp và xếp hạng nhất: 不太 + Adj / V; 最 + Adj / V. Khen ngợi hoặc không hài lòng: 太 + Adj + 了.</li>
+<li>Nói về năng lực: 会 + V (+N). So sánh hai sự vật: a 比 b + Adj; b 没 (有) a + Adj.</li>`,V,F,G,GA,GB,GC,RD,RP,LI,S,EX}})();
+DATA['1.1'].PH=phd(`一家饭馆儿|yì jiā fànguǎnr|một quán ăn
+一位服务员|yí wèi fúwùyuán|một nhân viên phục vụ
+叫服务员|jiào fúwùyuán|gọi nhân viên phục vụ
+售货员|shòuhuòyuán|nhân viên bán hàng
+店员|diànyuán|nhân viên cửa hàng
+一位老师|yí wèi lǎoshī|một vị giáo viên
+点一个菜|diǎn yí gè cài|gọi một món
+点饺子|diǎn jiǎozi|gọi sủi cảo
+味道很好|wèidào hěn hǎo|vị rất ngon
+什么味儿|shénme wèir|vị gì
+辣味儿|làwèir|vị cay
+学校里面|xuéxiào lǐmiàn|bên trong trường
+菜里面|cài lǐmiàn|bên trong món ăn
+吃肉|chī ròu|ăn thịt
+鸡肉|jīròu|thịt gà
+肉的很好吃|ròude hěn hǎochī|món có thịt rất ngon
+爱吃辣|ài chī là|thích ăn cay
+爱玩儿|ài wánr|thích chơi
+尝尝|chángchang|nếm thử
+尝一下|cháng yíxià|nếm một chút
+他喜欢吃素的|tā xǐhuan chī sùde|anh ấy thích ăn món chay
+吃素|chī sù|ăn chay
+素菜|sùcài|món chay
+别吃辣的|bié chī là de|đừng ăn món cay
+别说|bié shuō|đừng nói
+放香菜|fàng xiāngcài|cho rau mùi
+放糖|fàng táng|cho đường
+不吃香菜|bù chī xiāngcài|không ăn rau mùi
+饭菜的香味儿|fàncài de xiāngwèir|mùi thơm của thức ăn
+学校门口|xuéxiào ménkǒu|cổng trường
+家门口|jiā ménkǒu|trước cửa nhà
+吃炒饭|chī chǎofàn|ăn cơm chiên
+炒菜|chǎo cài|xào rau (nấu món xào)
+一碗米饭|yì wǎn mǐfàn|một bát cơm
+有点儿远|yǒudiǎnr yuǎn|hơi xa
+太远了|tài yuǎn le|xa quá
+一种颜色|yì zhǒng yánsè|một loại màu sắc
+一个鸡蛋|yí gè jīdàn|một quả trứng
+吃鸡蛋|chī jīdàn|ăn trứng
+爱吃猪肉|ài chī zhūròu|thích ăn thịt lợn
+吃什么主食？|chī shénme zhǔshí?|ăn món chính gì?
+一碗面条儿|yì wǎn miàntiáor|một bát mì
+吃面条儿|chī miàntiáor|ăn mì
+不太好|bú tài hǎo|không tốt lắm
+不太会|bú tài huì|không biết lắm
+会游泳|huì yóuyǒng|biết bơi
+会说中文|huì shuō Zhōngwén|biết nói tiếng Trung
+用筷子|yòng kuàizi|dùng đũa
+用电脑|yòng diànnǎo|dùng máy tính
+一双筷子|yì shuāng kuàizi|một đôi đũa
+会用筷子|huì yòng kuàizi|biết dùng đũa
+一两米饭|yì liǎng mǐfàn|một lạng cơm
+太饿了|tài è le|đói quá
+饿了|è le|đói rồi
+喝汤|hē tāng|uống canh
+一碗汤|yì wǎn tāng|một bát canh
+一杯饮料|yì bēi yǐnliào|một ly đồ uống
+喝饮料|hē yǐnliào|uống đồ uống
+西瓜比苹果贵|xīguā bǐ píngguǒ guì|dưa hấu đắt hơn táo
+很健康|hěn jiànkāng|rất khỏe mạnh, tốt cho sức khỏe
+不太健康|bú tài jiànkāng|không tốt cho sức khỏe lắm
+身体怎么样|shēntǐ zěnmeyàng|sức khỏe thế nào
+味道怎么样|wèidào zěnmeyàng|vị thế nào
+最好吃|zuì hǎochī|ngon nhất
+最喜欢|zuì xǐhuan|thích nhất
+最爱|zuì ài|yêu thích nhất
+甜的|tián de|món ngọt
+太甜了|tài tián le|ngọt quá
+有点儿甜|yǒudiǎnr tián|hơi ngọt
+可是太贵了|kěshì tài guì le|nhưng đắt quá
+可是我不想去|kěshì wǒ bù xiǎng qù|nhưng tôi không muốn đi
+吃虾|chī xiā|ăn tôm
+大虾|dàxiā|tôm lớn
+用勺子吃饭|yòng sháozi chī fàn|dùng thìa ăn cơm
+很好用|hěn hǎoyòng|rất dễ dùng
+好用的笔|hǎoyòng de bǐ|cây bút dùng tốt
+好吃|hǎochī|ngon
+好喝|hǎohē|ngon (đồ uống)
+好看|hǎokàn|đẹp, hay (đáng xem)
+好学|hǎoxué|dễ học
+饱了|bǎo le|no rồi
+吃饱了|chībǎo le|ăn no rồi
+太饱了|tài bǎo le|no quá
+很有意思|hěn yǒu yìsi|rất thú vị
+没（有）意思|méi(yǒu) yìsi|không thú vị
+一张图片|yì zhāng túpiàn|một bức ảnh
+猜意思|cāi yìsi|đoán nghĩa
+猜猜|cāicai|đoán thử
+明白这句话的意思|míngbai zhè jù huà de yìsi|hiểu ý nghĩa câu này
+不太明白|bú tài míngbai|không hiểu lắm
+因为太贵|yīnwèi tài guì|vì đắt quá
+因为我有事儿|yīnwèi wǒ yǒu shìr|vì tôi có việc`);
 const HZT=/[\u2e80-\u9fff\u3000-\u303f\uff00-\uffef\u2014\u2026]/,HZG=new RegExp(HZT.source+'+','g'),HZX='.hanzi,script,style,textarea';
 function hzNode(t){const s=t.nodeValue;if(!HZT.test(s))return;const f=document.createDocumentFragment();let k=0,m;HZG.lastIndex=0;
  while((m=HZG.exec(s))){if(m.index>k)f.append(s.slice(k,m.index));const e=document.createElement('span');e.className='hanzi';e.textContent=m[0];f.append(e);k=m.index+m[0].length}
