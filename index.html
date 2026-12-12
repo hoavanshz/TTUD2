@@ -850,7 +850,74 @@ const HD={};`你|亻 nhân đứng (người)|Người 亻 đứng trước mặ
 饱|饣 thực (ăn)
 饿|饣 thực (ăn)
 香|香 hương (thơm)
-鸡|鸟 điểu (chim)`.split('\n').forEach(l=>{const[c,...r]=l.split('|');HD[c]=r.join('|')});
+鸡|鸟 điểu (chim)
+亲|亠 đầu (nắp)
+以|人 nhân (người)
+写|冖 mịch (cái khăn trùm)
+到|刂 đao đứng (dao)
+厉|厂 hán (sườn núi)
+哦|口 khẩu (miệng)
+啊|口 khẩu (miệng)
+回|囗 vi (bao quanh)
+坐|土 thổ (đất)
+完|宀 miên (mái nhà)
+害|宀 miên (mái nhà)
+就|尢 uông (chân khoèo)
+己|己 kỷ (bản thân)
+弟|弓 cung (cây cung)
+忘|心 tâm (tim)
+戚|戈 qua (cây giáo)
+拍|扌 thủ (tay)
+教|攵 phộc (đánh nhẹ)
+旗|方 phương (vuông)
+汽|氵 thủy (nước)
+火|火 hỏa (lửa)
+照|灬 hỏa (lửa)
+真|十 thập (số mười)
+租|禾 hòa (lúa)
+考|耂 lão (người già)
+表|衣 y (áo)
+袍|衤 y (áo)
+走|走 tẩu (chạy)
+足|足 túc (chân)
+路|足 túc (chân)
+踢|足 túc (chân)
+车|车 xa (xe)
+飞|飞 phi (bay)
+骑|马 mã (ngựa)
+世|一 nhất (số một)
+休|亻 nhân đứng (người)
+伞|人 nhân (người)
+低|亻 nhân đứng (người)
+先|儿 nhi (chân người)
+冬|冫 hai chấm thủy (băng giá)
+冷|冫 hai chấm thủy (băng giá)
+刮|刂 đao đứng (dao)
+又|又 hựu (lại, bàn tay)
+右|口 khẩu (miệng)
+咱|口 khẩu (miệng)
+哈|口 khẩu (miệng)
+夏|夂 trĩ (đi chậm)
+如|女 nữ (phụ nữ)
+左|工 công (thợ)
+带|巾 cân (khăn)
+度|广 nghiễm (mái nhà)
+息|心 tâm (tim)
+戴|戈 qua (cây giáo)
+报|扌 thủ (tay)
+挺|扌 thủ (tay)
+晴|日 nhật (mặt trời)
+暖|日 nhật (mặt trời)
+更|曰 viết (nói rằng)
+热|灬 hỏa (lửa)
+特|牜 ngưu (trâu bò)
+界|田 điền (ruộng)
+秋|禾 hòa (lúa)
+网|网 võng (cái lưới)
+阴|阝 phụ (gò đất)
+雨|雨 vũ (mưa)
+雪|雨 vũ (mưa)
+预|页 hiệt (trang)`.split('\n').forEach(l=>{const[c,...r]=l.split('|');HD[c]=r.join('|')});
 
 let WL=[];
 function hn(){WL=V.filter((v,i)=>EX[v.h]&&V.findIndex(x=>x.h==v.h)==i);$('#view').innerHTML=`<div class="wg">${WL.map((v,i)=>`<button class="wt" onclick="op(${i})"><span class="wh${v.h.length>2?' s':''}">${v.h}</span><span class="wp">${v.p}</span></button>`).join('')}</div><div id="md"></div>`}
@@ -1542,6 +1609,657 @@ DATA['1.1'].PH=phd(`一家饭馆儿|yì jiā fànguǎnr|một quán ăn
 不太明白|bú tài míngbai|không hiểu lắm
 因为太贵|yīnwèi tài guì|vì đắt quá
 因为我有事儿|yīnwèi wǒ yǒu shìr|vì tôi có việc`);
+DATA['1.2']=(()=>{
+const V=`1|考试|kǎoshì|danh.|kỳ thi, bài kiểm tra|汉语考试
+2|听|tīng|động.|nghe|听音乐
+3|写|xiě|động.|viết|写名字；写作业
+4|走|zǒu|động.|đi, đi bộ|走路；明天走
+5|过|guo|trợ.|đứng sau động từ, biểu thị hành động hoặc trạng thái đã từng|学过；看过；去过
+6|哦|ò|thán.|ồ, à|哦，我知道了。
+7|忘|wàng|động.|quên|忘了
+8|汉字|Hànzì|danh.|chữ Hán|写汉字
+9|一会儿|yíhuìr|số.|một lát, một chốc|等一会儿；一会儿见；一会儿就走
+10|就|jiù|phó.|ngay, lập tức|一会儿就走
+11|完|wán|động.|xong, kết thúc|吃完了；写完了
+12|啊|a|trợ.|à, nhé, đấy|好啊！
+13|以前|yǐqián|danh.|trước đây, trước kia|以前学过
+13|前|qián|danh.|trước, trước đây|两年前；一个月前
+14|那么|nàme|đại.|như vậy, thế thì|那么多；那么好
+15|早|zǎo|tính.|sớm|很早；那么早
+16|学院|xuéyuàn|danh.|học viện|汉语学院
+17|教|jiāo|động.|dạy|教汉语；教太极拳
+18|刚|gāng|phó.|vừa mới|刚走；刚认识
+19|足球|zúqiú|danh.|bóng đá, quả bóng đá|一个足球
+20|踢|tī|động.|đá|踢足球
+21|表弟|biǎodì|danh.|em họ nam bên ngoại|我（的）表弟
+22|旗袍|qípáo|danh.|sườn xám|一件旗袍
+23|好看|hǎokàn|tính.|đẹp, dễ nhìn|很好看；非常好看
+24|怎么|zěnme|đại.|như thế nào, làm sao|怎么去；怎么写
+25|坐|zuò|động.|ngồi, đi bằng phương tiện gì đó|请坐；坐火车
+26|出租车|chūzūchē|danh.|taxi|一辆出租车；坐出租车
+27|回来|huílái|động.|trở về, quay lại|什么时候回来
+28|拍|pāi|động.|chụp, quay|拍电影
+29|照片|zhàopiàn|danh.|ảnh, bức ảnh|一张照片；拍照片
+30|真|zhēn|phó.|thật, thực sự|真便宜；真漂亮
+31|跟|gēn|giới.|cùng, với|跟朋友一起
+32|飞机|fēijī|danh.|máy bay|坐飞机
+33|自己|zìjǐ|đại.|bản thân, chính mình|我自己；你自己
+34|火车|huǒchē|danh.|tàu hỏa|坐火车
+35|厉害|lìhai|tính.|giỏi, lợi hại|真厉害；太厉害了
+36|开|kāi|động.|lái, mở|开车
+37|汽车|qìchē|danh.|ô tô, xe hơi|坐汽车
+38|骑|qí|động.|cưỡi, đi bằng phương tiện|骑马；骑自行车
+39|自行车|zìxíngchē|danh.|xe đạp|骑自行车
+40|方便|fāngbiàn|tính.|tiện, thuận tiện|很方便；方便的时候
+41|住|zhù|động.|ở, sống|住哪儿；住在宿舍
+42|亲戚|qīnqi|danh.|họ hàng, người thân|亲戚家；我的亲戚
+43|路|lù|danh.|đường|走路；路不远
+44|到|dào|động.|đến, tới|到学校；到家
+45|出生|chūshēng|động.|sinh ra, chào đời|出生的地方`.split('\n').map(l=>{const[n,h,p,t,m,e]=l.split('|');return{n,h,p,t,m,e}});
+const F=`明天有汉语＿＿，我们一起做作业吧。|考试|旗袍,火车,出租车|Ngày mai có kỳ thi tiếng Trung, chúng ta cùng làm bài tập nhé.
+我来说，你来＿＿和写，怎么样？|听|坐,骑,住|Tôi đọc, bạn nghe và viết, thế nào?
+这个汉字我学过，可是我＿＿了怎么写。|忘|拍,骑,踢|Chữ Hán này tôi từng học, nhưng tôi quên cách viết rồi.
+今天作业很少，我一会儿＿＿写完了。|就|过,跟,刚|Hôm nay bài tập ít, lát nữa là tôi viết xong.
+我已经写＿＿作业了。|完|着,跟,啊|Tôi đã viết xong bài tập rồi.
+两年＿＿，我在韩国学过汉语。|前|早,走,到|Hai năm trước tôi đã học tiếng Trung ở Hàn Quốc.
+他在汉语学院＿＿汉语。|教|踢,拍,忘|Anh ấy dạy tiếng Trung ở học viện tiếng Hán.
+他会＿＿足球，也会打篮球。|踢|拍,教,骑|Anh ấy biết đá bóng, cũng biết chơi bóng rổ.
+这件旗袍真＿＿，在哪儿买的？|好看|厉害,方便,早|Chiếc sườn xám này đẹp thật, mua ở đâu vậy?
+我是＿＿自行车去的。|骑|开,拍,住|Tôi đi bằng xe đạp.
+我是＿＿出租车去的。|坐|骑,拍,教|Tôi đi bằng taxi.
+我＿＿爸爸一起去北京。|跟|坐,回来,住|Tôi đi Bắc Kinh cùng bố.
+我自己一个人坐＿＿去的。|火车|照片,考试,路|Tôi tự đi một mình bằng tàu hỏa.
+你什么时候＿＿的？|回来|旗袍,汽车,方便|Bạn về khi nào vậy?
+学校不远，走路十分钟就＿＿了。|到|住,忘,教|Trường không xa, đi bộ mười phút là đến.`.split('\n');
+const G=[
+['V + 过 (+N)','V + 过 (+N)；没 + V + 过 (+N)','过 đặt ngay sau động từ, biểu thị một hành vi hoặc sự thay đổi nào đó đã từng xảy ra, hoặc một sự việc đã từng được trải qua. Dạng phủ định là 没 + V + 过 (+N).','我学过汉语。|Wǒ xuéguo Hànyǔ.|Tôi đã từng học tiếng Trung.;;我没学过日语。|Wǒ méi xuéguo Rìyǔ.|Tôi chưa từng học tiếng Nhật.;;你以前去过北京吗？|Nǐ yǐqián qùguo Běijīng ma?|Trước đây bạn đã từng đến Bắc Kinh chưa?','Phủ định của 过 luôn dùng 没, không dùng 不: không nói 我不学过日语. 过 chỉ trải nghiệm đã từng có (có thể không còn nữa), khác 了 chỉ hành động đã hoàn thành. 过 đọc nhẹ: guo.'],
+['[Thời gian ngắn / sớm] + 就 + V (+了)','[时间(短/早)] + 就 + V (+了)','Dùng để miêu tả một kết quả xuất hiện trong thời gian rất ngắn hoặc từ rất sớm. Thời gian có thể là quá khứ, hiện tại hoặc tương lai.','今天作业很少，我二十分钟就写完了。|Jīntiān zuòyè hěn shǎo, wǒ èrshí fēnzhōng jiù xiěwán le.|Hôm nay bài tập ít, tôi hai mươi phút là viết xong.;;我三年前就去过北京了。|Wǒ sān nián qián jiù qùguo Běijīng le.|Ba năm trước tôi đã đến Bắc Kinh rồi.;;那一会儿就写完了！|Nà yíhuìr jiù xiěwán le!|Vậy thì một lát là viết xong!','就 đứng sau từ chỉ thời gian và trước động từ, không đặt trước thời gian: không nói 我就二十分钟写完了, phải nói 我二十分钟就写完了.'],
+['V + 过 + 多长时间 (+N)？/ V + 过 + [khoảng thời gian] (+N)','V + 过 + 多长时间 (+N)？；V + 过 + [时间段] (+N)','Dùng để hỏi và nói rõ khoảng thời gian thực hiện một hành động trong quá khứ. Khoảng thời gian (时段) khác với thời điểm (时点): 三点 là thời điểm, 两个小时 là khoảng thời gian.','你学过多长时间汉语？|Nǐ xuéguo duō cháng shíjiān Hànyǔ?|Bạn đã học tiếng Trung bao lâu?;;我学过三年汉语。|Wǒ xuéguo sān nián Hànyǔ.|Tôi đã học tiếng Trung ba năm.;;我学过三个月。|Wǒ xuéguo sān gè yuè.|Tôi đã học ba tháng.','Khoảng thời gian đứng trước tân ngữ: không nói 学过汉语三年, phải nói 学过三年汉语. Năm / ngày không cần 个 (两年, 十五天), còn tháng / giờ / học kỳ cần 个 (三个月, 八个小时, 两个学期); 星期 nói 四个星期 hoặc 四周. “Rưỡi” nói 半年, 一年半, 一个半月, 半个小时, 一个半小时.'],
+['(是) 什么时候 / 在哪儿 + V + 的？','(是 +) 什么时候 / 在哪儿 + V + 的？；(是 +) [时间] / 在 + [地点] + V + 的','Dùng để hỏi và nói rõ thời gian hoặc địa điểm xảy ra của một sự việc đã biết trong quá khứ. 是 có thể lược bỏ, còn 的 đứng cuối vị ngữ.','你什么时候学的汉语？|Nǐ shénme shíhou xué de Hànyǔ?|Bạn học tiếng Trung từ khi nào?;;我两年前学的。|Wǒ liǎng nián qián xué de.|Tôi học từ hai năm trước.;;你在哪儿学的？|Nǐ zài nǎr xué de?|Bạn học ở đâu?;;我在中国学的。|Wǒ zài Zhōngguó xué de.|Tôi học ở Trung Quốc.','Chỉ dùng cho việc đã xảy ra và người nghe đã biết; không thêm 了: không nói 我两年前学了的. 什么时候 / 在哪儿 đứng trước động từ, không nói 你学什么时候的. Người Việt dịch “bạn học khi nào” theo thứ tự tiếng Việt nên hay đặt sai vị trí.'],
+['(是) 怎么 + V + 的？ — hỏi và nói cách thức','(是 +) 怎么 + V + 的？；(是 +) [方式] + V + 的','Dùng để hỏi cách thức xảy ra hoặc cách thức thực hiện của sự việc đã biết trong quá khứ. Ba hình thức thường dùng: (1) (是 +) V + [交通工具] + V + 的; (2) (是 +) 跟……(一起) / 一个人 / 自己 + V + 的; (3) (是 +) V着 + V + 的.','你怎么去那儿的？|Nǐ zěnme qù nàr de?|Bạn đến đó bằng cách nào?;;我是坐出租车去的。|Wǒ shì zuò chūzūchē qù de.|Tôi đi bằng taxi.;;我(是)跟朋友一起去的。|Wǒ (shì) gēn péngyou yìqǐ qù de.|Tôi đi cùng bạn.;;我是自己一个人坐火车去的。|Wǒ shì zìjǐ yí gè rén zuò huǒchē qù de.|Tôi tự đi một mình bằng tàu hỏa.;;他是走着来学校的。|Tā shì zǒuzhe lái xuéxiào de.|Anh ấy đi bộ đến trường.','Phương tiện đặt trước 去 / 来, không nói 我去坐出租车的 (nghĩa khác: đi để bắt taxi). Dùng đúng động từ: 坐 (taxi, tàu hỏa, máy bay, ô tô), 骑 (xe đạp, ngựa), 开 (lái xe). Không nói 坐自行车.'],
+['不是……吗？/ 不 / 没 + V……吗？ (câu phản vấn)','不是……吗？；不 / 没 + V……吗？','Câu phản vấn dùng ngữ khí nghi vấn để biểu thị ý nghĩa khẳng định, không nhằm yêu cầu câu trả lời mà là nhắc lại điều người nói đã biết hoặc cho là đúng.','你不是去北京了吗？|Nǐ bú shì qù Běijīng le ma?|Chẳng phải bạn đã đi Bắc Kinh sao? (Tôi biết bạn đã đi Bắc Kinh.);;你不认识他吗？|Nǐ bú rènshi tā ma?|Bạn không quen anh ấy à? (Tôi nghĩ bạn quen anh ấy.);;你没吃过饺子吗？|Nǐ méi chīguo jiǎozi ma?|Bạn chưa từng ăn sủi cảo à? (Tôi nghĩ chắc chắn bạn đã ăn rồi.)','Đây không phải câu hỏi thông tin nên người Việt dễ hiểu nhầm là hỏi “có hay không”. Phần trong câu mới là điều người nói tin là đúng: 你不是去北京了吗？ = người nói tin bạn đã đi Bắc Kinh.'],
+['V + 了 + 多长时间 (+N)？/ V + 了 + [khoảng thời gian] (+N)','V + 了 + 多长时间 (+N)？；V + 了 + [时间段] (+N)','Dùng để hỏi và nói rõ khoảng thời gian đã dùng để hoàn thành một hành động trong quá khứ.','你用了多长时间？|Nǐ yòngle duō cháng shíjiān?|Bạn đã mất bao lâu?;;我用了半个小时。|Wǒ yòngle bàn gè xiǎoshí.|Tôi đã mất nửa tiếng.;;你今天写了多长时间作业？|Nǐ jīntiān xiěle duō cháng shíjiān zuòyè?|Hôm nay bạn đã viết bài tập bao lâu?;;坐了十个小时。|Zuòle shí gè xiǎoshí.|Đã ngồi mười tiếng.','Phân biệt: V + 过 + khoảng thời gian = khoảng thời gian đã trải qua khi từng làm (他学过半年); V + 了 + khoảng thời gian = khoảng thời gian đã dùng để hoàn thành hành động (我写了半个小时). Khoảng thời gian vẫn đứng trước tân ngữ: 坐了十个小时飞机.']];
+const GA=`我以前学＿＿日语。|过|着,吗,呢|Trước đây tôi từng học tiếng Nhật.
+我没学＿＿日语。|过|了,着,的|Tôi chưa từng học tiếng Nhật.
+今天作业很少，我二十分钟＿＿写完了。|就|过,跟,刚|Hôm nay bài tập ít, tôi hai mươi phút là viết xong.
+你什么时候学＿＿？|的|吗,着,吧|Bạn học từ khi nào?
+你是＿＿去北京的？|怎么|那么,自己,就|Bạn đi Bắc Kinh bằng cách nào?
+我是跟爸爸一起坐飞机去＿＿。|的|吗,着,吧|Tôi đi cùng bố bằng máy bay.
+你＿＿是去北京了吗？|不|没,别,就|Chẳng phải bạn đã đi Bắc Kinh sao?
+你＿＿吃过饺子吗？我以为你吃过。|没|不,别,就|Bạn chưa từng ăn sủi cảo à? Tôi tưởng bạn ăn rồi.
+他走＿＿来学校的。|着|了,过,的|Anh ấy đi bộ đến trường.
+昨天我写＿＿半个小时作业。|了|着,的,吗|Hôm qua tôi đã viết bài tập nửa tiếng.`.split('\n');
+const GB=`我学过汉语。|Đúng|Đúng cấu trúc V + 过 (+N).
+我不学过日语。|Sai|Phủ định của 过 dùng 没: 我没学过日语。
+我没学过日语。|Đúng|Đúng cấu trúc 没 + V + 过 (+N).
+你什么时候学的汉语？|Đúng|什么时候 đứng trước động từ, câu 是…的 hỏi thời gian.
+你学什么时候的？|Sai|什么时候 phải đứng trước động từ: 你什么时候学的？
+我两年前学了的。|Sai|Câu 是…的 không dùng 了: 我两年前学的。
+我在韩国学的汉语。|Đúng|Câu 是…的 nói rõ địa điểm, tân ngữ có thể đứng sau 的.
+我是坐出租车去的。|Đúng|Phương tiện đứng trước 去, câu 是…的 nói cách thức.
+我去坐出租车的。|Sai|Phương tiện phải đứng trước 去: 我是坐出租车去的。
+我是坐自行车去的。|Sai|Xe đạp dùng 骑: 我是骑自行车去的。
+我学过三年汉语。|Đúng|Khoảng thời gian đứng trước tân ngữ.
+我学过汉语三年。|Sai|Khoảng thời gian phải đứng trước tân ngữ: 我学过三年汉语。
+我二十分钟就写完了。|Đúng|就 đứng sau thời gian, trước động từ.
+我就二十分钟写完了。|Sai|就 không đặt trước thời gian: 我二十分钟就写完了。
+你不是去北京了吗？|Đúng|Câu phản vấn: người nói tin rằng bạn đã đi Bắc Kinh.`.split('\n');
+const GC=`我是坐出租车去的。|你是怎么去的？
+我两年前学的。|你什么时候学的汉语？
+我在韩国的学院学的。|你在哪儿学的？
+我是跟爸爸一起去的。|你是跟谁一起去的？
+我学过三个月。|你学过多长时间汉语？
+我坐了十个小时。|你坐了多长时间飞机？`.split('\n');
+const RD=[{t:'Bài khóa 1',L:`阿里：明天有考试，我们一起做作业吧。我来说，你来听和写，怎么样？
+金志英：太好了！你说吧。
+阿里：“走”。
+金志英：“走”？学过吗？
+阿里：学过，你看。
+金志英：哦，对对对，我忘了。一共多少个汉字？
+阿里：三十六个。
+金志英：那一会儿就写完了！写完作业我们一起看电影，好不好？
+阿里：好啊！你以前学过汉语吗？
+金志英：学过。
+阿里：学过多长时间？
+金志英：学过三个月。
+阿里：什么时候学的？
+金志英：两年前学的。
+阿里：两年前就学过了？那么早啊！在中国学的吗？
+金志英：不是，在韩国的学院学的。`,Q:`阿里和金志英是怎么一起做作业的？|阿里说，金志英听和写|金志英说，阿里听和写,他们一起看电影,他们一起学太极拳
+金志英学过汉字“走”吗？|学过，但是她忘了|没学过,学过，她会写,不知道
+他们的作业多吗？|不多，一共三十六个汉字|很多，一共三百六十个汉字,不多，一共六个汉字,很多，要写一个星期
+金志英以前学过汉语吗？学过多长时间？|学过，学过三个月|没学过,学过，学过三年,学过，学过两年
+阿里觉得金志英学汉语的时间早吗？|早，因为她两年前就学过了|不早，因为她去年学的,不早，因为她刚学,不知道
+金志英以前在中国学的汉语吗？|不是，在韩国的学院学的|是，在中国的学院学的,是，在文化街学的,不是，在日本学的`},
+{t:'Bài khóa 2',L:`马克：好漂亮啊！这叫旗袍吧？在哪儿买的？
+莉莉：好看吧？在文化街买的。
+马克：文化街？远吗？怎么去那儿的？
+莉莉：不远，我是坐出租车去的。你不是去北京了吗？什么时候回来的？
+马克：昨天。你看，这是我在北京拍的照片。
+莉莉：真好！你以前去过北京吗？
+马克：去过，十年前跟爸爸一起坐飞机去的。
+莉莉：哦，坐了多长时间飞机？
+马克：坐了十个小时。
+莉莉：这次跟谁一起去的？
+马克：这次呀，我是自己一个人坐火车去的。怎么样？厉害吧？
+莉莉：真厉害！`,Q:`马克和莉莉在说什么？这个东西怎么样？|旗袍，很好看|飞机，很大,照片，很贵,汉字，很难
+莉莉在哪儿买的旗袍？她是怎么去的？|在文化街买的，坐出租车去的|在北京买的，坐出租车去的,在文化街买的，坐火车去的,在文化街买的，骑自行车去的
+马克什么时候从北京回来的？|昨天|今天,十年前,上个月
+马克是第一次去北京吗？|不是，十年前去过|是，第一次,不是，三年前去过,不知道
+马克十年前是怎么去的？用了多长时间？|跟爸爸一起坐飞机去的，坐了十个小时|自己一个人坐火车去的，坐了十个小时,跟爸爸一起坐飞机去的，坐了三个小时,跟朋友一起坐火车去的，坐了十个小时
+马克这次是怎么去的？|自己一个人坐火车去的|跟爸爸一起坐飞机去的,跟朋友一起骑自行车去的,自己一个人坐出租车去的`}];
+const RP=[`Míngtiān yǒu kǎoshì, wǒmen yìqǐ zuò zuòyè ba. Wǒ lái shuō, nǐ lái tīng hé xiě, zěnmeyàng?
+Tài hǎo le! Nǐ shuō ba.
+“Zǒu”.
+“Zǒu”? Xuéguo ma?
+Xuéguo, nǐ kàn.
+Ò, duì duì duì, wǒ wàng le. Yígòng duōshao gè Hànzì?
+Sānshíliù gè.
+Nà yíhuìr jiù xiěwán le! Xiěwán zuòyè wǒmen yìqǐ kàn diànyǐng, hǎo bu hǎo?
+Hǎo a! Nǐ yǐqián xuéguo Hànyǔ ma?
+Xuéguo.
+Xuéguo duō cháng shíjiān?
+Xuéguo sān gè yuè.
+Shénme shíhou xué de?
+Liǎng nián qián xué de.
+Liǎng nián qián jiù xuéguo le? Nàme zǎo a! Zài Zhōngguó xué de ma?
+Bú shì, zài Hánguó de xuéyuàn xué de.`,`Hǎo piàoliang a! Zhè jiào qípáo ba? Zài nǎr mǎi de?
+Hǎokàn ba? Zài Wénhuà Jiē mǎi de.
+Wénhuà Jiē? Yuǎn ma? Zěnme qù nàr de?
+Bù yuǎn, wǒ shì zuò chūzūchē qù de. Nǐ bú shì qù Běijīng le ma? Shénme shíhou huílái de?
+Zuótiān. Nǐ kàn, zhè shì wǒ zài Běijīng pāi de zhàopiàn.
+Zhēn hǎo! Nǐ yǐqián qùguo Běijīng ma?
+Qùguo, shí nián qián gēn bàba yìqǐ zuò fēijī qù de.
+Ò, zuòle duō cháng shíjiān fēijī?
+Zuòle shí gè xiǎoshí.
+Zhè cì gēn shéi yìqǐ qù de?
+Zhè cì ya, wǒ shì zìjǐ yí gè rén zuò huǒchē qù de. Zěnmeyàng? Lìhai ba?
+Zhēn lìhai!`].map(x=>x.split('\n'));
+const LI=`我以前学过日语，学过一年半。|Người nói đã học tiếng Nhật bao lâu?|Một năm rưỡi|Nửa năm,Hai năm,Một năm
+我没去过长城，我打算明年去。|Người nói đã đến Vạn Lý Trường Thành chưa?|Chưa và dự định năm sau đi|Rồi và năm ngoái đã đi,Rồi và ba năm trước đã đi,Chưa và không muốn đi
+今天作业很少，我二十分钟就写完了。|Người nói viết xong bài tập trong bao lâu?|Hai mươi phút|Hai phút,Nửa tiếng,Hai tiếng
+我是跟朋友一起坐火车去的。|Người nói đi cùng ai và bằng gì?|Đi cùng bạn bằng tàu hỏa|Đi một mình bằng tàu hỏa,Đi cùng bạn bằng máy bay,Đi cùng bố bằng taxi
+莉莉的旗袍是在文化街买的。|Chiếc sườn xám của Lili mua ở đâu?|Ở phố Văn Hóa|Ở Bắc Kinh,Ở trường học,Ở siêu thị
+马克十年前跟爸爸一起坐飞机去过北京。|Mark đã đến Bắc Kinh khi nào?|Mười năm trước|Một năm trước,Năm năm trước,Hôm qua
+我坐了八个小时火车，太累了。|Người nói đã ngồi tàu bao lâu?|Tám tiếng|Ba tiếng,Mười tiếng,Hai tiếng
+你不是去北京了吗？什么时候回来的？|Người nói đang làm gì?|Biết bạn đã đi Bắc Kinh và hỏi khi nào bạn về|Hỏi tên của bạn,Hỏi bạn đi bằng gì,Hỏi bạn đi cùng ai
+她是骑自行车来学校的，骑了二十分钟。|Cô ấy đến trường bằng gì?|Xe đạp|Ô tô,Taxi,Tàu hỏa
+我住在宿舍，走路十分钟就到学校了，很方便。|Vì sao người nói thấy tiện?|Đi bộ mười phút là đến trường|Có xe đạp,Ở gần siêu thị,Có taxi`.split('\n');
+const S=`你 以前 学 过 汉语 吗|你以前学过汉语吗？|Trước đây bạn đã từng học tiếng Trung chưa?|Nǐ yǐqián xuéguo Hànyǔ ma?
+我 没 学 过 日语|我没学过日语。|Tôi chưa từng học tiếng Nhật.|Wǒ méi xuéguo Rìyǔ.
+我 二十 分钟 就 写完 了|我二十分钟就写完了。|Tôi hai mươi phút là viết xong.|Wǒ èrshí fēnzhōng jiù xiěwán le.
+你 学 过 多 长 时间 汉语|你学过多长时间汉语？|Bạn đã học tiếng Trung bao lâu?|Nǐ xuéguo duō cháng shíjiān Hànyǔ?
+我 两 年 前 学 的|我两年前学的。|Tôi học từ hai năm trước.|Wǒ liǎng nián qián xué de.
+我 在 韩国 的 学院 学 的|我在韩国的学院学的。|Tôi học ở một học viện ở Hàn Quốc.|Wǒ zài Hánguó de xuéyuàn xué de.
+你 怎么 去 那儿 的|你怎么去那儿的？|Bạn đến đó bằng cách nào?|Nǐ zěnme qù nàr de?
+我 是 坐 出租车 去 的|我是坐出租车去的。|Tôi đi bằng taxi.|Wǒ shì zuò chūzūchē qù de.
+我 是 自己 一 个 人 坐 火车 去 的|我是自己一个人坐火车去的。|Tôi tự đi một mình bằng tàu hỏa.|Wǒ shì zìjǐ yí gè rén zuò huǒchē qù de.
+你 不 是 去 北京 了 吗|你不是去北京了吗？|Chẳng phải bạn đã đi Bắc Kinh sao?|Nǐ bú shì qù Běijīng le ma?
+坐 了 十 个 小时|坐了十个小时。|Đã ngồi mười tiếng.|Zuòle shí gè xiǎoshí.
+我 跟 爸爸 一起 坐 飞机 去 的|我跟爸爸一起坐飞机去的。|Tôi cùng bố đi máy bay.|Wǒ gēn bàba yìqǐ zuò fēijī qù de.`.split('\n').map(l=>l.split('|'));
+const EX={};`考试|明天的考试不太难。|Míngtiān de kǎoshì bú tài nán.|Kỳ thi ngày mai không khó lắm.
+听|我每天晚上听中文歌。|Wǒ měitiān wǎnshang tīng Zhōngwén gē.|Mỗi tối tôi nghe nhạc Trung Quốc.
+写|请你在这儿写一下电话。|Qǐng nǐ zài zhèr xiě yíxià diànhuà.|Xin bạn viết số điện thoại ở đây.
+走|我们走吧，老师在等我们。|Wǒmen zǒu ba, lǎoshī zài děng wǒmen.|Chúng ta đi thôi, thầy đang đợi chúng ta.
+过|我吃过中国菜。|Wǒ chīguo Zhōngguó cài.|Tôi đã từng ăn món Trung Quốc.
+哦|哦，你是新同学啊。|Ò, nǐ shì xīn tóngxué a.|Ồ, bạn là bạn học mới à.
+忘|对不起，我忘了你的名字。|Duìbuqǐ, wǒ wàngle nǐ de míngzi.|Xin lỗi, tôi quên tên bạn rồi.
+汉字|这个汉字我不会写。|Zhège Hànzì wǒ bú huì xiě.|Chữ Hán này tôi không biết viết.
+一会儿|我一会儿给你打电话。|Wǒ yíhuìr gěi nǐ dǎ diànhuà.|Lát nữa tôi gọi điện cho bạn.
+就|他十分钟就到了。|Tā shí fēnzhōng jiù dào le.|Mười phút là anh ấy đã đến rồi.
+完|你写完作业了吗？|Nǐ xiěwán zuòyè le ma?|Bạn làm xong bài tập chưa?
+啊|你也在这儿啊！|Nǐ yě zài zhèr a!|Bạn cũng ở đây à!
+以前|以前我不会用筷子。|Yǐqián wǒ bú huì yòng kuàizi.|Trước đây tôi không biết dùng đũa.
+前|三天前我去了北京。|Sān tiān qián wǒ qùle Běijīng.|Ba ngày trước tôi đã đi Bắc Kinh.
+那么|这个菜那么辣，我不吃。|Zhège cài nàme là, wǒ bù chī.|Món này cay như vậy, tôi không ăn.
+早|明天要早一点儿来。|Míngtiān yào zǎo yìdiǎnr lái.|Ngày mai hãy đến sớm một chút.
+学院|我们学院有很多留学生。|Wǒmen xuéyuàn yǒu hěn duō liúxuéshēng.|Học viện chúng tôi có rất nhiều lưu học sinh.
+教|他教我写汉字。|Tā jiāo wǒ xiě Hànzì.|Anh ấy dạy tôi viết chữ Hán.
+刚|我刚到学校。|Wǒ gāng dào xuéxiào.|Tôi vừa mới đến trường.
+足球|他爱看足球。|Tā ài kàn zúqiú.|Anh ấy thích xem bóng đá.
+踢|你会踢球吗？|Nǐ huì tī qiú ma?|Bạn biết đá bóng không?
+表弟|我的表弟在北京学汉语。|Wǒ de biǎodì zài Běijīng xué Hànyǔ.|Em họ tôi học tiếng Trung ở Bắc Kinh.
+旗袍|这件旗袍是在文化街买的。|Zhè jiàn qípáo shì zài Wénhuà Jiē mǎi de.|Chiếc sườn xám này mua ở Văn Hóa Nhai (phố văn hóa).
+好看|她穿旗袍真好看。|Tā chuān qípáo zhēn hǎokàn.|Cô ấy mặc sườn xám đẹp thật.
+怎么|这个字怎么读？|Zhège zì zěnme dú?|Chữ này đọc thế nào?
+坐|我们坐这儿吧。|Wǒmen zuò zhèr ba.|Chúng ta ngồi đây nhé.
+出租车|我在门口等出租车。|Wǒ zài ménkǒu děng chūzūchē.|Tôi đợi taxi ở cổng.
+回来|你几点回来？|Nǐ jǐ diǎn huílái?|Mấy giờ bạn quay về?
+拍|请你给我们拍一张。|Qǐng nǐ gěi wǒmen pāi yì zhāng.|Xin bạn chụp cho chúng tôi một tấm.
+照片|这张照片很漂亮。|Zhè zhāng zhàopiàn hěn piàoliang.|Bức ảnh này rất đẹp.
+真|今天真热。|Jīntiān zhēn rè.|Hôm nay nóng thật.
+跟|我想跟你说话。|Wǒ xiǎng gēn nǐ shuōhuà.|Tôi muốn nói chuyện với bạn.
+飞机|飞机几点到？|Fēijī jǐ diǎn dào?|Máy bay mấy giờ đến?
+自己|这件事我自己做。|Zhè jiàn shì wǒ zìjǐ zuò.|Việc này tôi tự làm.
+火车|火车在八点开。|Huǒchē zài bā diǎn kāi.|Tàu hỏa chạy lúc tám giờ.
+厉害|你会打太极拳，你真厉害！|Nǐ huì dǎ tàijíquán, nǐ zhēn lìhai!|Bạn biết tập Thái cực quyền, bạn giỏi thật!
+开|我哥哥开了十年出租车。|Wǒ gēge kāile shí nián chūzūchē.|Anh trai tôi đã lái taxi mười năm.
+汽车|这辆汽车是新的。|Zhè liàng qìchē shì xīn de.|Chiếc ô tô này là xe mới.
+骑|我弟弟会骑自行车，不会开汽车。|Wǒ dìdi huì qí zìxíngchē, bú huì kāi qìchē.|Em trai tôi biết đi xe đạp, không biết lái ô tô.
+自行车|我的自行车是新的。|Wǒ de zìxíngchē shì xīn de.|Xe đạp của tôi là xe mới.
+方便|在这儿买东西不太方便。|Zài zhèr mǎi dōngxi bú tài fāngbiàn.|Mua đồ ở đây không tiện lắm.
+住|你住几号房间？|Nǐ zhù jǐ hào fángjiān?|Bạn ở phòng số mấy?
+亲戚|他有很多亲戚在北京。|Tā yǒu hěn duō qīnqi zài Běijīng.|Anh ấy có nhiều họ hàng ở Bắc Kinh.
+路|回家的路很远。|Huí jiā de lù hěn yuǎn.|Đường về nhà rất xa.
+到|你什么时候到的？|Nǐ shénme shíhou dào de?|Bạn đến khi nào vậy?
+出生|我是在越南出生的。|Wǒ shì zài Yuènán chūshēng de.|Tôi sinh ra ở Việt Nam.`.split('\n').forEach(l=>{const[k,...r]=l.split('|');EX[k]=r});
+return{zh:'你怎么去的',py:'Nǐ zěnme qù de',tt:'你怎么去的',ttl:`<ruby>第<rt>Dì</rt></ruby><ruby>7<rt>&nbsp;</rt></ruby><ruby>课<rt>kè</rt></ruby> <ruby>你<rt>Nǐ</rt></ruby><ruby>怎<rt>zěn</rt></ruby><ruby>么<rt>me</rt></ruby><ruby>去<rt>qù</rt></ruby><ruby>的<rt>de</rt></ruby>`,vi:'Bài 7: Bạn đi bằng phương tiện gì?',goals:`
+<li>Kể về trải nghiệm đã từng có: V + 过 (+N); phủ định 没 + V + 过 (+N).</li>
+<li>Diễn tả kết quả xuất hiện trong thời gian rất ngắn hoặc từ rất sớm: [thời gian] + 就 + V (+了).</li>
+<li>Hỏi và nói thời gian, địa điểm của việc đã biết trong quá khứ: (是) 什么时候 / 在哪儿 + V + 的？</li>
+<li>Hỏi và nói cách thức (phương tiện, người đi cùng): (是) 怎么 + V + 的？ 我是坐出租车去的.</li>
+<li>Hỏi và nói khoảng thời gian: V + 过 + 多长时间 (+N); V + 了 + 多长时间 (+N).</li>
+<li>Dùng câu phản vấn để biểu thị ý khẳng định: 不是……吗？ 不 / 没 + V……吗？</li>`,V,F,G,GA,GB,GC,RD,RP,LI,S,EX}})();
+DATA['1.2'].PH=phd(`汉语考试|Hànyǔ kǎoshì|kỳ thi tiếng Trung
+听音乐|tīng yīnyuè|nghe nhạc
+写名字|xiě míngzi|viết tên
+写作业|xiě zuòyè|làm bài tập
+走路|zǒulù|đi bộ
+明天走|míngtiān zǒu|ngày mai đi
+学过|xuéguo|đã từng học
+看过|kànguo|đã từng xem
+去过|qùguo|đã từng đến
+哦，我知道了。|ò, wǒ zhīdào le.|ồ, tôi biết rồi.
+忘了|wàng le|quên rồi
+写汉字|xiě Hànzì|viết chữ Hán
+等一会儿|děng yíhuìr|đợi một lát
+一会儿见|yíhuìr jiàn|lát nữa gặp
+一会儿就走|yíhuìr jiù zǒu|một lát nữa là đi
+吃完了|chīwán le|ăn xong rồi
+写完了|xiěwán le|viết xong rồi
+好啊！|hǎo a!|được thôi!
+以前学过|yǐqián xuéguo|trước đây đã học
+两年前|liǎng nián qián|hai năm trước
+一个月前|yí gè yuè qián|một tháng trước
+那么多|nàme duō|nhiều như vậy
+那么好|nàme hǎo|tốt như vậy
+很早|hěn zǎo|rất sớm
+那么早|nàme zǎo|sớm như vậy
+汉语学院|Hànyǔ xuéyuàn|học viện tiếng Hán
+教汉语|jiāo Hànyǔ|dạy tiếng Trung
+教太极拳|jiāo tàijíquán|dạy Thái cực quyền
+刚走|gāng zǒu|vừa mới đi
+刚认识|gāng rènshi|vừa mới quen
+一个足球|yí gè zúqiú|một quả bóng đá
+踢足球|tī zúqiú|đá bóng
+我（的）表弟|wǒ (de) biǎodì|em họ (bên ngoại) của tôi
+一件旗袍|yí jiàn qípáo|một chiếc sườn xám
+很好看|hěn hǎokàn|rất đẹp
+非常好看|fēicháng hǎokàn|vô cùng đẹp
+怎么去|zěnme qù|đi như thế nào
+怎么写|zěnme xiě|viết như thế nào
+请坐|qǐng zuò|mời ngồi
+坐火车|zuò huǒchē|đi tàu hỏa
+一辆出租车|yí liàng chūzūchē|một chiếc taxi
+坐出租车|zuò chūzūchē|đi taxi
+什么时候回来|shénme shíhou huílái|khi nào quay về
+拍电影|pāi diànyǐng|quay phim
+一张照片|yì zhāng zhàopiàn|một tấm ảnh
+拍照片|pāi zhàopiàn|chụp ảnh
+真便宜|zhēn piányi|rẻ thật
+真漂亮|zhēn piàoliang|đẹp thật
+跟朋友一起|gēn péngyou yìqǐ|cùng với bạn
+坐飞机|zuò fēijī|đi máy bay
+我自己|wǒ zìjǐ|bản thân tôi
+你自己|nǐ zìjǐ|chính bạn
+真厉害|zhēn lìhai|giỏi thật
+太厉害了|tài lìhai le|giỏi quá
+开车|kāichē|lái xe
+坐汽车|zuò qìchē|đi ô tô
+骑马|qí mǎ|cưỡi ngựa
+骑自行车|qí zìxíngchē|đi xe đạp
+很方便|hěn fāngbiàn|rất tiện
+方便的时候|fāngbiàn de shíhou|lúc thuận tiện
+住哪儿|zhù nǎr|ở đâu
+住在宿舍|zhù zài sùshè|ở trong ký túc xá
+亲戚家|qīnqi jiā|nhà họ hàng
+我的亲戚|wǒ de qīnqi|họ hàng của tôi
+路不远|lù bù yuǎn|đường không xa
+到学校|dào xuéxiào|đến trường
+到家|dào jiā|về đến nhà
+出生的地方|chūshēng de dìfang|nơi sinh ra`);
+DATA['1.3']=(()=>{
+const V=`1|又|yòu|phó.|lại|又买衣服了
+2|刮风|guā fēng||có gió, gió thổi|刮风了
+2|刮|guā|động.|thổi|刮大风
+2|风|fēng|danh.|gió|大风；风很大
+3|咱们|zánmen|đại.|chúng ta (bao gồm cả người nghe)|咱们走吧
+4|休息|xiūxi|động.|nghỉ ngơi|休息一会儿
+5|挺|tǐng|phó.|khá, rất|挺好的
+6|凉快|liángkuai|tính.|mát mẻ|很凉快；不凉快
+7|冷|lěng|tính.|lạnh|非常冷；不太冷
+8|度|dù|lượng.|độ|十度；多少度
+9|左右|zuǒyòu|danh.|khoảng, chừng|十度左右；三十左右
+10|秋天|qiūtiān|danh.|mùa thu|秋天很舒服
+11|暖和|nuǎnhuo|tính.|ấm áp|很暖和；太暖和了
+12|白天|báitiān|danh.|ban ngày|白天工作
+13|高|gāo|tính.|cao|非常高
+14|气温|qìwēn|danh.|nhiệt độ|气温很高；最高气温
+15|低|dī|tính.|thấp|很低；最低气温
+16|经常|jīngcháng|phó.|thường xuyên|经常去
+17|下雨|xià yǔ||mưa|下雨了；没下雨
+17|下|xià|động.|rơi, đổ xuống (mưa, tuyết)|下雨；下雪
+17|雨|yǔ|danh.|mưa|大雨；小雨
+18|天气|tiānqì|danh.|thời tiết|好天气；天气真好
+19|怎么|zěnme|đại.|như thế nào, làm sao|怎么不去了
+20|更|gèng|phó.|càng, hơn nữa|更辣；更暖和
+21|可能|kěnéng|động.|có thể, khả năng|可能不太冷
+22|快|kuài|phó.|sắp, sớm|快下课了；快十二点了
+23|阴天|yīntiān|danh.|trời âm u, ngày nhiều mây|阴天不舒服
+23|阴|yīn|tính.|âm u, nhiều mây|天阴了
+24|预报|yùbào|danh.|dự báo|天气预报
+25|晴天|qíngtiān|danh.|trời nắng, ngày nắng|晴天很舒服
+25|晴|qíng|tính.|nắng, quang đãng|天晴了
+26|零下|língxià||dưới 0 độ, âm độ|零下一度
+27|哈哈|hāhā|t-thanh.|ha ha, tiếng cười|哈哈大笑
+28|正|zhèng|phó.|đang, đúng lúc|正吃着；正下着雨
+29|发|fā|động.|gửi, phát|发照片
+30|呢|ne|trợ.|trợ từ ngữ khí cuối câu|正上课呢
+31|一样|yíyàng|tính.|giống nhau|跟春天一样；一样的时间
+32|冰|bīng|danh.|đá, băng|冰块儿；冰咖啡
+33|热|rè|tính.|nóng|非常热
+34|夏天|xiàtiān|danh.|mùa hè|夏天热
+34|春天|chūntiān|danh.|mùa xuân|春天温暖
+34|冬天|dōngtiān|danh.|mùa đông|冬天冷
+35|特别|tèbié|phó.|đặc biệt|特别凉快；特别好吃
+36|先|xiān|phó.|trước, trước tiên|先看看菜单
+37|带|dài|động.|mang theo, đem theo|带书；带着用的东西
+38|伞|sǎn|danh.|ô, dù|雨伞；打伞
+39|外面|wàimiàn|danh.|bên ngoài|外面的人；去外面
+40|着|zhe|trợ.|biểu thị sự tiếp diễn của trạng thái hoặc hành động|坐着；下着雨
+41|戴|dài|động.|đội, đeo, mang|戴帽子
+42|上网|shàngwǎng|động.|lên mạng, truy cập Internet|上网看电影
+42|网上|wǎng shang||trên mạng, trên Internet|在网上
+43|一点儿|yìdiǎnr|số.|một chút, một ít|今天比昨天冷一点儿。
+44|比如|bǐrú|động.|ví dụ như|比如在秋天
+45|世界|shìjiè|danh.|thế giới|世界上
+46|国家|guójiā|danh.|quốc gia, đất nước|每个国家；我的国家
+47|下雪|xià xuě||tuyết rơi|昨天下雪了
+47|雪|xuě|danh.|tuyết|大雪；小雪；雪人`.split('\n').map(l=>{const[n,h,p,t,m,e]=l.split('|');return{n,h,p,t,m,e}});
+const F=`今天天气＿＿？|怎么样|可能,一样,特别|Hôm nay thời tiết thế nào?
+外面＿＿刮风了，风很大。|又|更,先,带|Bên ngoài lại có gió rồi, gió rất lớn.
+没事儿，咱们＿＿一会儿，现在挺凉快的。|休息|带,发,戴|Không sao, chúng ta nghỉ một lát, bây giờ khá mát.
+今天十度＿＿，不冷。|左右|一样,特别,可能|Hôm nay khoảng 10 độ, không lạnh.
+今天最高气温二十三度，最低＿＿十四度。|气温|预报,国家,世界|Hôm nay nhiệt độ cao nhất 23 độ, nhiệt độ thấp nhất 14 độ.
+白天二十度，晚上十五度，晚上的气温比白天＿＿。|低|高,冷,经常|Ban ngày 20 độ, buổi tối 15 độ, nhiệt độ buổi tối thấp hơn ban ngày.
+他＿＿去超市买东西。|经常|一样,更,冷|Anh ấy thường xuyên đi siêu thị mua đồ.
+我看看天气＿＿，明天下雨吗？|预报|世界,国家,外面|Tôi xem dự báo thời tiết, ngày mai có mưa không?
+明天天气很好，是＿＿。|晴天|下雪,伞,冰|Ngày mai thời tiết đẹp, là ngày nắng.
+天阴了，可能快＿＿了。|下雨|晴天,休息,发|Trời âm u rồi, có thể sắp mưa.
+我要＿＿用的东西，比如书和手机。|带|发,戴,冷|Tôi phải mang theo đồ dùng, ví dụ sách và điện thoại.
+外面正下着雨呢，你带＿＿了吗？|伞|冰,雪,风|Bên ngoài đang mưa, bạn mang ô chưa?
+杰希点了一杯＿＿可乐。|冰|伞,雪,风|Jesse gọi một ly cola đá.
+这个国家冬天特别冷，经常＿＿。|下雪|发,带,休息|Nước này mùa đông rất lạnh, thường có tuyết.
+每个＿＿的气候不一样。|国家|世界,冬天,预报|Khí hậu của mỗi quốc gia khác nhau.`.split('\n');
+const G=[
+['Hỏi và nói về thời tiết, nhiệt độ','[季节 / 天气] + 怎么样？；[季节 / 天气] + (程度副词) + Adj / VP；(最高 / 最低) 气温 (是) + 数 + 度','Dùng để hỏi và miêu tả thời tiết, khí hậu và nhiệt độ. Nhiệt độ dưới 0 độ nói 零下 + số + 度.','明天天气怎么样？|Míngtiān tiānqì zěnmeyàng?|Ngày mai thời tiết thế nào?;;这儿的春天很暖和。|Zhèr de chūntiān hěn nuǎnhuo.|Mùa xuân ở đây rất ấm áp.;;明天最高气温十度，最低气温零下二度。|Míngtiān zuì gāo qìwēn shí dù, zuì dī qìwēn língxià èr dù.|Ngày mai nhiệt độ cao nhất 10 độ, thấp nhất âm 2 độ.','Hỏi thời tiết dùng 怎么样, không dùng 什么. Nói nhiệt độ chỉ cần số + 度, không nói 负二度 hay 下零二度; âm độ phải dùng 零下.'],
+['挺 + Adj + 的','挺 + Adj + 的','Biểu thị mức độ tương đối cao, thường dùng trong khẩu ngữ.','这个中国菜太好吃了！——对啊，菜名也挺有意思的。|Zhège Zhōngguó cài tài hǎochī le! — Duì a, càimíng yě tǐng yǒu yìsi de.|Món Trung Quốc này ngon quá! — Đúng vậy, tên món cũng khá thú vị.;;今天冷不冷啊？——不冷，挺暖和的。|Jīntiān lěng bu lěng a? — Bù lěng, tǐng nuǎnhuo de.|Hôm nay có lạnh không? — Không lạnh, khá ấm.;;现在挺凉快的。|Xiànzài tǐng liángkuai de.|Bây giờ khá mát mẻ.','挺…的 là khẩu ngữ, thường có 的 ở cuối câu. Không dùng chung với 很 hay 太: không nói 挺很好. Người Việt dịch “khá” thành 比较 trong văn viết, còn khẩu ngữ hay dùng 挺…的.'],
+['又 + V + 了','又 + V (+N) + 了；又 + V + 了 + 数量 (+N)','又 biểu thị sự lặp lại, thường dùng cho những sự việc đã xảy ra. 再 cũng biểu thị sự lặp lại nhưng thường dùng cho sự việc chưa xảy ra.','他昨天去超市买了很多东西，今天又去了。|Tā zuótiān qù chāoshì mǎile hěn duō dōngxi, jīntiān yòu qù le.|Hôm qua anh ấy đi siêu thị mua rất nhiều đồ, hôm nay lại đi nữa.;;他刚才又写了一遍汉字。|Tā gāngcái yòu xiěle yí biàn Hànzì.|Vừa nãy anh ấy lại viết thêm một lượt chữ Hán.;;再说一遍。|Zài shuō yí biàn.|Nói lại một lần nữa. (chưa lặp lại);;又说了一遍。|Yòu shuōle yí biàn.|Đã nói thêm một lần nữa. (đã lặp lại)','Tiếng Việt chỉ có “lại” nên người học hay lẫn 又 và 再. Việc đã xảy ra rồi lặp lại dùng 又…了; việc chưa xảy ra dùng 再. Không nói 他昨天去了，今天再去了.'],
+['数 (+量) + 左右','数 (+量) + 左右','Dùng để biểu thị số lượng ước chừng. Khi số nhỏ hơn mười dùng 数量 + 左右; khi số lớn hơn mười, đặc biệt là số tròn, lượng từ đôi khi có thể lược bỏ.','五块左右|wǔ kuài zuǒyòu|khoảng năm đồng;;十岁左右|shí suì zuǒyòu|khoảng mười tuổi;;二十左右|èrshí zuǒyòu|khoảng hai mươi;;今天十度左右，不冷啊。|Jīntiān shí dù zuǒyòu, bù lěng a.|Hôm nay khoảng 10 độ, không lạnh.','左右 luôn đứng sau số lượng, không đứng trước: không nói 左右三十度, phải nói 三十度左右. Tiếng Việt “khoảng” đứng trước số nên người học dễ đặt sai vị trí.'],
+['(a + Adj，) b + 更 + Adj','(a + Adj，) b + 更 + Adj；b + 比 + a + 更 + Adj','Dùng để biểu thị tuy mức độ của a đã rất cao nhưng mức độ của b còn vượt hơn a. Cũng có thể nói b 比 a 更 + Adj.','姐姐很漂亮，妹妹更漂亮。|Jiějie hěn piàoliang, mèimei gèng piàoliang.|Chị rất đẹp, em gái còn đẹp hơn.;;妹妹比姐姐更漂亮。|Mèimei bǐ jiějie gèng piàoliang.|Em gái đẹp hơn chị.;;今天三十五度，明天更热，三十七度。|Jīntiān sānshíwǔ dù, míngtiān gèng rè, sānshíqī dù.|Hôm nay 35 độ, ngày mai còn nóng hơn, 37 độ.','更 đứng ngay trước tính từ, sau 比 + b; không nói 妹妹更比姐姐漂亮. Trong câu so sánh dùng 更 hoặc 还, không dùng 很: không nói 妹妹比姐姐很漂亮.'],
+['快 + V / Adj / N + 了','快 + V / Adj / N + 了','Dùng để biểu thị một sự thay đổi sắp xảy ra.','快下课了。|Kuài xiàkè le.|Sắp tan học rồi.;;天气快热了。|Tiānqì kuài rè le.|Thời tiết sắp nóng lên rồi.;;快十二点了。|Kuài shí’èr diǎn le.|Sắp 12 giờ rồi.','Câu phải có 了 ở cuối: không nói 快下课. 快…了 chỉ sự việc sắp xảy ra, không dùng để nói về thời gian đã qua.'],
+['不会……吧？','不会 + ……吧？','Dùng để biểu thị sự suy đoán do lo lắng hoặc nghi ngờ một tình huống nào đó sẽ xảy ra hoặc xuất hiện.','她怎么还没来？电影已经开始了。——不会不来了吧？|Tā zěnme hái méi lái? Diànyǐng yǐjīng kāishǐ le. — Bú huì bù lái le ba?|Sao cô ấy vẫn chưa đến? Phim đã bắt đầu rồi. — Chắc không phải là không đến nữa chứ?;;你不会忘了吧？老师说过，下周一、二放假啊！|Nǐ bú huì wàng le ba? Lǎoshī shuōguo, xià zhōuyī, èr fàngjià a!|Chẳng lẽ bạn quên rồi à? Thầy đã nói thứ Hai, thứ Ba tuần sau được nghỉ mà!;;明天不会又是阴天吧？|Míngtiān bú huì yòu shì yīntiān ba?|Ngày mai chắc không lại là trời âm u chứ?','不会 ở đây không phải “không biết” (năng lực) như ở Bài 6, mà là “chắc không … chứ”. Câu thường kết thúc bằng 吧 và biểu thị người nói đang lo lắng.'],
+['V + 着 (+N)','V + 着 (+N)','V + 着 (+N) biểu thị sự tiếp diễn của trạng thái hoặc hành động. 在 + V (+N) biểu thị hành động đang diễn ra.','她戴着帽子。|Tā dàizhe màozi.|Cô ấy đang đội mũ. (trạng thái);;她在戴帽子。|Tā zài dài màozi.|Cô ấy đang đội mũ. (hành động đang làm);;外面下着雨呢，多穿衣服。|Wàimiàn xiàzhe yǔ ne, duō chuān yīfu.|Bên ngoài đang mưa, mặc thêm quần áo vào.;;他坐着看书。|Tā zuòzhe kàn shū.|Anh ấy ngồi đọc sách.','着 đọc nhẹ (zhe), đặt ngay sau động từ. Không thêm 了 sau 着: không nói 她戴着了帽子. 她戴着帽子 nói về trạng thái đang giữ nguyên, còn 她在戴帽子 nói về động tác đang thực hiện.'],
+['正 + VP + 呢','正 + VP + 呢','正…呢 biểu thị khi một sự việc xảy ra thì đúng lúc người trong cuộc đang làm một việc nào đó (trùng hợp hoặc không trùng hợp). Cuối câu thường có 呢. 在…… có thể chỉ một thời điểm hoặc một khoảng thời gian, không có nghĩa trùng hợp.','你打电话的时候我正洗澡呢。|Nǐ dǎ diànhuà de shíhou wǒ zhèng xǐzǎo ne.|Lúc bạn gọi điện thì tôi đang tắm.;;我正写作业呢！等一下！|Wǒ zhèng xiě zuòyè ne! Děng yíxià!|Tôi đang làm bài tập đây! Đợi một chút!;;昨天上午你来我家的时候，我正上课呢。|Zuótiān shàngwǔ nǐ lái wǒ jiā de shíhou, wǒ zhèng shàngkè ne.|Sáng hôm qua lúc bạn đến nhà tôi, tôi đang học.;;去年一年朱迪都在学英语。|Qùnián yì nián Zhūdí dōu zài xué Yīngyǔ.|Cả năm ngoái Chu Địch đều học tiếng Anh.','Với khoảng thời gian dài (去年一年) chỉ dùng 在, không dùng 正…呢. 正…呢 dùng cho một thời điểm cụ thể, thường đi với “…的时候”. Không thêm 了 vào câu 正…呢.'],
+['a 跟 b + (不) 一样','a 跟 b + 一样 (，也 / 都……)；a 跟 b + 不一样 (，a……，b……)','Dùng để biểu thị điểm giống và khác nhau giữa a và b. Sau 一样 / 不一样 thường có phần giải thích cụ thể về điểm giống hoặc khác nhau.','阿里跟马克一样，也喜欢打太极拳。|Ālǐ gēn Mǎkè yíyàng, yě xǐhuan dǎ tàijíquán.|Ali giống Mark, cũng thích tập Thái cực quyền.;;我跟你不一样，你喜欢吃辣的，我不喜欢吃辣的。|Wǒ gēn nǐ bù yíyàng, nǐ xǐhuan chī là de, wǒ bù xǐhuan chī là de.|Tôi không giống bạn, bạn thích ăn món cay, tôi không thích ăn món cay.;;每个地方不一样。|Měi gè dìfang bù yíyàng.|Mỗi nơi một khác.','Phủ định của 一样 luôn là 不一样, không nói 没一样 hay 不是一样. Cấu trúc dùng 跟 (hoặc 和), không đặt hai đối tượng ở hai phía của 一样 như tiếng Việt “a và b giống nhau”.'],
+['a 比 b + Adj + 多了 / 一点儿 / [số lượng]','a 比 b + Adj + 多了 / 一点儿 / [数量]','Dùng để nói mức chênh lệch giữa a và b. Nếu khác biệt không lớn dùng 一点儿 sau tính từ; nếu khác biệt lớn dùng 多了; nếu tính từ đo lường được thì có thể dùng số lượng cụ thể.','今天比昨天冷一点儿。|Jīntiān bǐ zuótiān lěng yìdiǎnr.|Hôm nay lạnh hơn hôm qua một chút.;;爸爸比妈妈高一点儿，比孩子高多了。|Bàba bǐ māma gāo yìdiǎnr, bǐ háizi gāo duō le.|Bố cao hơn mẹ một chút, cao hơn con nhiều.;;爸爸比妈妈高五厘米。|Bàba bǐ māma gāo wǔ límǐ.|Bố cao hơn mẹ 5 cm.;;沙特比这儿热多了。|Shātè bǐ zhèr rè duō le.|Ả Rập Xê Út nóng hơn ở đây nhiều.','Phần chênh lệch đứng sau tính từ, không đứng trước: không nói 比妈妈五厘米高. Sau 比 vẫn không dùng 很 hay 非常, chỉ dùng 多了 / 一点儿 / số lượng.'],
+['[Hai số liền nhau] + 量','[相邻数字连用] + 量','Tiếng Trung dùng hai số liền nhau để biểu thị số lượng ước chừng. Hai số liền nhau có thể ở hàng đơn vị, hàng chục hoặc hàng trăm.','一两个；两三个|yī liǎng gè; liǎng sān gè|một hai cái; hai ba cái;;二十七八个；二十八九个|èrshí qī bā gè; èrshí bā jiǔ gè|khoảng hai mươi bảy hai mươi tám; hai mươi tám hai mươi chín cái;;二三十个|èr sānshí gè|khoảng hai ba chục cái;;七八百个；八九百个|qī bā bǎi gè; bā jiǔ bǎi gè|khoảng bảy tám trăm; tám chín trăm cái','Chỉ ghép hai số liền nhau (một hai, hai ba … tám chín), không ghép 九 với 十: 九十 là chín mươi. Đã dùng hai số liền nhau thì không thêm 左右 nữa.']];
+const GA=`今天＿＿昨天冷一点儿。|比|跟,更,又|Hôm nay lạnh hơn hôm qua một chút.
+这儿的夏天很热，沙特的夏天＿＿热。|更|不,又,正|Mùa hè ở đây rất nóng, mùa hè ở Ả Rập Xê Út còn nóng hơn.
+我跟你＿＿，也喜欢春天。|一样|比,更,挺|Tôi giống bạn, cũng thích mùa xuân.
+这儿跟那儿＿＿一样。|不|没,别,又|Ở đây khác ở kia.
+外面＿＿下着雨呢。|正|又,更,比|Bên ngoài đang mưa đấy.
+天阴了，＿＿下雨了。|快|比,跟,更|Trời âm u rồi, sắp mưa rồi.
+昨天刮风，今天＿＿刮风了。|又|再,更,比|Hôm qua có gió, hôm nay lại có gió.
+他坐＿＿看书。|着|了,过,的|Anh ấy ngồi đọc sách.
+明天的最高气温三十度＿＿。|左右|一样,更,多了|Nhiệt độ cao nhất ngày mai khoảng 30 độ.
+你不＿＿忘了吧？老师说过下周一放假。|会|比,又,快|Chẳng lẽ bạn quên rồi? Thầy đã nói thứ Hai tuần sau được nghỉ.
+今天＿＿暖和的，不冷。|挺|更,又,比|Hôm nay khá ấm, không lạnh.
+我的手机比妈妈的贵＿＿。|多了|左右,一样,着|Điện thoại của tôi đắt hơn của mẹ nhiều.`.split('\n');
+const GB=`今天比昨天冷一点儿。|Đúng|Đúng cấu trúc a 比 b + Adj + 一点儿.
+今天比昨天很冷。|Sai|Câu có 比 không dùng 很: 今天比昨天冷多了 / 更冷。
+妹妹比姐姐更漂亮。|Đúng|更 đứng trước tính từ, sau 比 + b.
+妹妹更比姐姐漂亮。|Sai|更 phải đứng trước tính từ: 妹妹比姐姐更漂亮。
+明天三十度左右。|Đúng|左右 đứng sau số lượng.
+明天左右三十度。|Sai|左右 phải đứng sau số lượng: 明天三十度左右。
+我跟你一样，也喜欢春天。|Đúng|Đúng cấu trúc a 跟 b 一样, 也……
+这儿跟那儿没一样。|Sai|Phủ định của 一样 là 不一样: 这儿跟那儿不一样。
+外面正下着雨呢。|Đúng|Đúng cấu trúc 正 + VP + 呢.
+外面正下着雨了。|Sai|Câu 正…呢 không dùng 了: 外面正下着雨呢。
+他昨天去了，今天又去了。|Đúng|Việc đã xảy ra lặp lại dùng 又……了.
+他昨天去了，今天再去了。|Sai|再 dùng cho việc chưa xảy ra; việc đã lặp lại phải dùng 又……了.
+快下雨了。|Đúng|Đúng cấu trúc 快 + V + 了.
+快下雨。|Sai|Thiếu 了 ở cuối câu: 快下雨了。
+我们班有二十七八个学生。|Đúng|Hai số liền nhau biểu thị số ước chừng.
+我们班有二十七九个学生。|Sai|Phải ghép hai số liền nhau: 二十七八 hoặc 二十八九.
+你不会忘了吧？|Đúng|不会……吧 biểu thị sự suy đoán do lo lắng.
+爸爸比妈妈五厘米高。|Sai|Số lượng đứng sau tính từ: 爸爸比妈妈高五厘米。`.split('\n');
+const GC=`明天是晴天，没有风，也没有雨。|明天天气怎么样？
+我正给你发照片呢。|你在做什么呢？
+跟你一样，蛋炒饭！|你吃什么？
+白天二十度左右，晚上十五度左右。|十月的时候东京的气温一般是多少度？
+我是渥太华人，冬天最低气温零下三十五六度。|你家那儿的冬天最低气温是多少度？
+不一样，你喜欢吃辣的，我不喜欢。|你跟他一样吗？`.split('\n');
+const RD=[{t:'Bài khóa 1',L:`平田：又刮风了！又不能打球了！
+金志英：没事儿，咱们休息一会儿，现在挺凉快的。
+平田：凉快？是冷吧！
+金志英：今天十度左右，不冷啊。日本的秋天很暖和吗？
+平田：我家在东京，十月的时候白天二十度左右，晚上十五度左右。你看今天，最高气温二十三度，最低气温十四度。
+金志英：也不经常刮风、下雨吗？
+平田：对，天气很舒服。啊！我怎么觉得现在风更大了呢？
+金志英：可能快下雨了，咱们走吧！
+平田：好！明天天气怎么样？不会又是阴天吧？
+金志英：我看看预报……明天是晴天，没有风，也没有雨，咱们明天再来打球！`,Q:`现在平田和金志英为什么休息了？|因为又刮风了，不能打球|因为他们很饿,因为下雨了,因为明天要考试
+金志英觉得今天冷吗？|不冷，挺凉快的|很冷,很热,不知道
+平田家在哪儿？|东京|北京,首尔,杭州
+在日本东京，十月白天的气温一般是多少度？|二十度左右|十度左右,三十度左右,零下十度
+平田和金志英为什么要回去了？|因为可能快下雨了|因为明天要考试,因为他们累了,因为天太热了
+明天平田和金志英会再来打球吗？|会，因为明天是晴天，没有风也没有雨|不会，因为明天下雨,不会，因为明天很冷,不知道`},
+{t:'Bài khóa 2',L:`杰希：朱迪！你也来吃蛋炒饭了？
+朱迪：哈哈，说曹操曹操到，我正给你发照片呢。你吃什么？
+杰希：跟你一样，蛋炒饭！我还点了冰可乐，今天太热了！沙特的夏天比这儿热多了吧？
+朱迪：嗯，中午特别热，晚上的气温比白天低十度左右吧。
+杰希：我不喜欢夏天，春天和冬天好，都比夏天舒服。
+朱迪：加拿大的冬天是不是特别冷？
+杰希：每个地方不一样，我是渥太华人，渥太华冬天最低气温零下三十五六度。
+朱迪：天啊！太冷了！
+杰希：嗯，挺冷的……你吃完了？那你先回吧！带伞了吗？外面正下着雨呢！
+朱迪：啊？怎么下雨了？那……我再吃一碗吧！
+杰希：啊？！`,Q:`朱迪知道杰希会来这儿吃饭吗？|不知道，她正在给杰希发照片|知道，杰希告诉她了,知道，杰希给她打电话了,不知道，她正在上课
+杰希来的时候，朱迪在做什么？|正给杰希发照片|正在洗澡,正在写作业,正在上课
+杰希和朱迪吃的东西一样吗？|一样，都吃蛋炒饭|不一样，杰希吃饺子,不一样，朱迪吃面条儿,不一样，杰希吃米饭
+朱迪说，在沙特夏天晚上的气温怎么样？|比白天低十度左右|比白天高十度左右,跟白天一样,比白天低二十度左右
+渥太华冬天最低气温是多少度？|零下三十五六度|零下十五六度,零上三十五六度,零下二十五六度
+朱迪为什么要再吃一碗饭？|因为外面下雨了，不能回去|因为她很饿了,因为杰希请她吃,因为她很喜欢蛋炒饭`}];
+const RP=[`Yòu guā fēng le! Yòu bù néng dǎ qiú le!
+Méishìr, zánmen xiūxi yíhuìr, xiànzài tǐng liángkuai de.
+Liángkuai? Shì lěng ba!
+Jīntiān shí dù zuǒyòu, bù lěng a. Rìběn de qiūtiān hěn nuǎnhuo ma?
+Wǒ jiā zài Dōngjīng, shíyuè de shíhou báitiān èrshí dù zuǒyòu, wǎnshang shíwǔ dù zuǒyòu. Nǐ kàn jīntiān, zuì gāo qìwēn èrshísān dù, zuì dī qìwēn shísì dù.
+Yě bù jīngcháng guā fēng, xià yǔ ma?
+Duì, tiānqì hěn shūfu. Ā! Wǒ zěnme juéde xiànzài fēng gèng dà le ne?
+Kěnéng kuài xià yǔ le, zánmen zǒu ba!
+Hǎo! Míngtiān tiānqì zěnmeyàng? Bú huì yòu shì yīntiān ba?
+Wǒ kànkan yùbào… Míngtiān shì qíngtiān, méiyǒu fēng, yě méiyǒu yǔ, zánmen míngtiān zài lái dǎ qiú!`,`Zhūdí! Nǐ yě lái chī dànchǎofàn le?
+Hāhā, shuō Cáo Cāo Cáo Cāo dào, wǒ zhèng gěi nǐ fā zhàopiàn ne. Nǐ chī shénme?
+Gēn nǐ yíyàng, dànchǎofàn! Wǒ hái diǎnle bīng kělè, jīntiān tài rè le! Shātè de xiàtiān bǐ zhèr rè duō le ba?
+Ǹg, zhōngwǔ tèbié rè, wǎnshang de qìwēn bǐ báitiān dī shí dù zuǒyòu ba.
+Wǒ bù xǐhuan xiàtiān, chūntiān hé dōngtiān hǎo, dōu bǐ xiàtiān shūfu.
+Jiānádà de dōngtiān shì bu shì tèbié lěng?
+Měi gè dìfang bù yíyàng, wǒ shì Wòtàihuá rén, Wòtàihuá dōngtiān zuì dī qìwēn língxià sānshíwǔ liù dù.
+Tiān a! Tài lěng le!
+Ǹg, tǐng lěng de… Nǐ chīwán le? Nà nǐ xiān huí ba! Dài sǎn le ma? Wàimiàn zhèng xiàzhe yǔ ne!
+Á? Zěnme xià yǔ le? Nà… Wǒ zài chī yì wǎn ba!
+Á?!`].map(x=>x.split('\n'));
+const LI=`今天十度左右，不冷，挺凉快的。|Hôm nay khoảng bao nhiêu độ?|Khoảng 10 độ|Khoảng 20 độ,Khoảng 30 độ,Âm 10 độ
+明天最高气温三十度，最低气温二十度。|Ngày mai nhiệt độ cao nhất là bao nhiêu?|30 độ|20 độ,13 độ,23 độ
+冬天最低气温零下三十五六度。|Mùa đông nhiệt độ thấp nhất khoảng bao nhiêu?|Âm 35 đến 36 độ|Dương 35 đến 36 độ,Âm 15 đến 16 độ,Âm 25 đến 26 độ
+外面正下着雨呢，你带伞了吗？|Người nói hỏi điều gì?|Bạn có mang ô không|Bạn có đi bộ không,Bạn có đói không,Bạn có ở nhà không
+天阴了，可能快下雨了，咱们走吧。|Vì sao người nói muốn đi?|Trời âm u và có thể sắp mưa|Trời quá nóng,Trời đang có tuyết,Họ đã chơi xong bóng
+我跟你不一样，你喜欢夏天，我喜欢冬天。|Người nói thích mùa nào?|Mùa đông|Mùa hè,Mùa xuân,Mùa thu
+今天比昨天冷多了，你多穿点儿衣服。|Hôm nay thế nào so với hôm qua?|Lạnh hơn nhiều|Lạnh hơn một chút,Nóng hơn nhiều,Giống nhau
+昨天刮风，今天又刮风了，不能打球了。|Vì sao không thể chơi bóng?|Vì lại có gió|Vì trời mưa,Vì trời nóng,Vì có tuyết
+你来的时候，我正上课呢。|Khi bạn đến người nói đang làm gì?|Đang học|Đang tắm,Đang ngủ,Đang ăn
+北京的春天比这儿暖和一点儿，杭州比北京暖和多了。|Nơi nào ấm nhất?|Hàng Châu|Bắc Kinh,Ở đây,Ba nơi như nhau`.split('\n');
+const S=`今天 比 昨天 冷 多 了|今天比昨天冷多了。|Hôm nay lạnh hơn hôm qua nhiều.|Jīntiān bǐ zuótiān lěng duō le.
+明天 天气 怎么样|明天天气怎么样？|Ngày mai thời tiết thế nào?|Míngtiān tiānqì zěnmeyàng?
+现在 挺 凉快 的|现在挺凉快的。|Bây giờ khá mát mẻ.|Xiànzài tǐng liángkuai de.
+又 刮 风 了|又刮风了！|Lại có gió rồi!|Yòu guā fēng le!
+快 下雨 了|快下雨了。|Sắp mưa rồi.|Kuài xià yǔ le.
+今天 十 度 左右|今天十度左右。|Hôm nay khoảng 10 độ.|Jīntiān shí dù zuǒyòu.
+冬天 最 低 气温 零下 三十五六 度|冬天最低气温零下三十五六度。|Mùa đông nhiệt độ thấp nhất là âm 35, 36 độ.|Dōngtiān zuì dī qìwēn língxià sānshíwǔ liù dù.
+外面 正 下 着 雨 呢|外面正下着雨呢！|Bên ngoài đang mưa đấy!|Wàimiàn zhèng xiàzhe yǔ ne!
+我 跟 你 一样 也 喜欢 春天|我跟你一样，也喜欢春天。|Tôi giống bạn, cũng thích mùa xuân.|Wǒ gēn nǐ yíyàng, yě xǐhuan chūntiān.
+这儿 跟 那儿 不 一样|这儿跟那儿不一样。|Ở đây khác ở kia.|Zhèr gēn nàr bù yíyàng.
+爸爸 比 妈妈 高 一点儿|爸爸比妈妈高一点儿。|Bố cao hơn mẹ một chút.|Bàba bǐ māma gāo yìdiǎnr.
+你 不 会 忘 了 吧|你不会忘了吧？|Chẳng lẽ bạn quên rồi chứ?|Nǐ bú huì wàng le ba?`.split('\n').map(l=>l.split('|'));
+const EX={};`又|他昨天来了，今天又来了。|Tā zuótiān lái le, jīntiān yòu lái le.|Hôm qua anh ấy đã đến, hôm nay lại đến.
+刮风|北京的春天经常刮风。|Běijīng de chūntiān jīngcháng guā fēng.|Mùa xuân ở Bắc Kinh thường có gió.
+刮|今天刮了一天风。|Jīntiān guāle yì tiān fēng.|Hôm nay gió thổi cả ngày.
+风|今天没有风，很舒服。|Jīntiān méiyǒu fēng, hěn shūfu.|Hôm nay không có gió, rất dễ chịu.
+咱们|咱们一起去吃饭吧。|Zánmen yìqǐ qù chī fàn ba.|Chúng ta cùng đi ăn cơm nhé.
+休息|你累了，休息一下吧。|Nǐ lèi le, xiūxi yíxià ba.|Bạn mệt rồi, nghỉ một chút đi.
+挺|这个菜挺好吃的。|Zhège cài tǐng hǎochī de.|Món này khá ngon.
+凉快|晚上比白天凉快。|Wǎnshang bǐ báitiān liángkuai.|Buổi tối mát hơn ban ngày.
+冷|冬天的北京很冷。|Dōngtiān de Běijīng hěn lěng.|Bắc Kinh mùa đông rất lạnh.
+度|今天最高气温三十度。|Jīntiān zuì gāo qìwēn sānshí dù.|Hôm nay nhiệt độ cao nhất 30 độ.
+左右|我每天六点左右起床。|Wǒ měitiān liù diǎn zuǒyòu qǐchuáng.|Mỗi ngày tôi dậy khoảng 6 giờ.
+秋天|秋天不冷也不热。|Qiūtiān bù lěng yě bú rè.|Mùa thu không lạnh cũng không nóng.
+暖和|春天来了，天气暖和了。|Chūntiān lái le, tiānqì nuǎnhuo le.|Mùa xuân đến rồi, thời tiết ấm lên rồi.
+白天|他白天上课，晚上工作。|Tā báitiān shàngkè, wǎnshang gōngzuò.|Ban ngày anh ấy đi học, buổi tối làm việc.
+高|这儿的气温不太高。|Zhèr de qìwēn bú tài gāo.|Nhiệt độ ở đây không cao lắm.
+气温|明天的气温会比今天低。|Míngtiān de qìwēn huì bǐ jīntiān dī.|Nhiệt độ ngày mai sẽ thấp hơn hôm nay.
+低|晚上的气温比白天低。|Wǎnshang de qìwēn bǐ báitiān dī.|Nhiệt độ buổi tối thấp hơn ban ngày.
+经常|我经常在食堂吃饭。|Wǒ jīngcháng zài shítáng chī fàn.|Tôi thường ăn cơm ở căng tin.
+下雨|昨天下雨，我没去打球。|Zuótiān xià yǔ, wǒ méi qù dǎ qiú.|Hôm qua trời mưa, tôi không đi chơi bóng.
+下|今年冬天下了三次雪。|Jīnnián dōngtiān xiàle sān cì xuě.|Mùa đông năm nay đã có tuyết ba lần.
+雨|今天的雨很大。|Jīntiān de yǔ hěn dà.|Mưa hôm nay rất lớn.
+天气|今天的天气很好。|Jīntiān de tiānqì hěn hǎo.|Thời tiết hôm nay rất đẹp.
+怎么|你怎么不吃了？|Nǐ zěnme bù chī le?|Sao bạn không ăn nữa?
+更|他比我更高。|Tā bǐ wǒ gèng gāo.|Anh ấy cao hơn tôi.
+可能|明天可能下雪。|Míngtiān kěnéng xià xuě.|Ngày mai có thể có tuyết.
+快|我们快到了。|Wǒmen kuài dào le.|Chúng ta sắp đến rồi.
+阴天|明天是阴天，可能下雨。|Míngtiān shì yīntiān, kěnéng xià yǔ.|Ngày mai trời âm u, có thể mưa.
+阴|今天天很阴。|Jīntiān tiān hěn yīn.|Hôm nay trời rất âm u.
+预报|预报说明天有大雨。|Yùbào shuō míngtiān yǒu dà yǔ.|Dự báo nói ngày mai có mưa lớn.
+晴天|北京的秋天经常是晴天。|Běijīng de qiūtiān jīngcháng shì qíngtiān.|Mùa thu Bắc Kinh thường là ngày nắng.
+晴|昨天下雨，今天晴了。|Zuótiān xià yǔ, jīntiān qíng le.|Hôm qua mưa, hôm nay nắng rồi.
+零下|今天零下五度，太冷了！|Jīntiān língxià wǔ dù, tài lěng le!|Hôm nay âm 5 độ, lạnh quá!
+哈哈|哈哈，这个电影太有意思了！|Hāhā, zhège diànyǐng tài yǒu yìsi le!|Ha ha, bộ phim này thú vị quá!
+正|我正吃饭，你就来了。|Wǒ zhèng chī fàn, nǐ jiù lái le.|Tôi đang ăn cơm thì bạn đến.
+发|我给你发了一张照片。|Wǒ gěi nǐ fāle yì zhāng zhàopiàn.|Tôi đã gửi cho bạn một tấm ảnh.
+呢|你在做什么呢？|Nǐ zài zuò shénme ne?|Bạn đang làm gì đấy?
+一样|这两个菜味道一样。|Zhè liǎng gè cài wèidào yíyàng.|Hai món này vị giống nhau.
+冰|我要一杯冰水。|Wǒ yào yì bēi bīng shuǐ.|Tôi lấy một ly nước đá.
+热|夏天的北京很热。|Xiàtiān de Běijīng hěn rè.|Mùa hè Bắc Kinh rất nóng.
+夏天|夏天我喜欢喝冰茶。|Xiàtiān wǒ xǐhuan hē bīng chá.|Mùa hè tôi thích uống trà đá.
+春天|春天的北京经常刮风。|Chūntiān de Běijīng jīngcháng guā fēng.|Mùa xuân Bắc Kinh thường có gió.
+冬天|冬天的时候我喜欢喝汤。|Dōngtiān de shíhou wǒ xǐhuan hē tāng.|Mùa đông tôi thích uống canh.
+特别|这个汤特别好喝。|Zhège tāng tèbié hǎohē.|Món canh này ngon đặc biệt.
+先|你先吃，我等一会儿。|Nǐ xiān chī, wǒ děng yíhuìr.|Bạn ăn trước đi, tôi đợi một lát.
+带|你带手机了吗？|Nǐ dài shǒujī le ma?|Bạn mang điện thoại chưa?
+伞|今天可能下雨，你带伞吧。|Jīntiān kěnéng xià yǔ, nǐ dài sǎn ba.|Hôm nay có thể mưa, bạn mang ô đi.
+外面|外面很冷，你多穿点儿衣服。|Wàimiàn hěn lěng, nǐ duō chuān diǎnr yīfu.|Bên ngoài rất lạnh, bạn mặc thêm quần áo đi.
+着|他坐着看书。|Tā zuòzhe kàn shū.|Anh ấy ngồi đọc sách.
+戴|他今天戴着眼镜。|Tā jīntiān dàizhe yǎnjìng.|Hôm nay anh ấy đeo kính.
+上网|我晚上喜欢上网听歌。|Wǒ wǎnshang xǐhuan shàngwǎng tīng gē.|Buổi tối tôi thích lên mạng nghe nhạc.
+网上|我在网上买了一件衣服。|Wǒ zài wǎng shang mǎile yí jiàn yīfu.|Tôi đã mua một cái áo trên mạng.
+一点儿|请你说慢一点儿。|Qǐng nǐ shuō màn yìdiǎnr.|Xin bạn nói chậm một chút.
+比如|我喜欢吃中国菜，比如饺子和炒饭。|Wǒ xǐhuan chī Zhōngguó cài, bǐrú jiǎozi hé chǎofàn.|Tôi thích món Trung Quốc, ví dụ sủi cảo và cơm chiên.
+世界|世界上有很多国家。|Shìjiè shàng yǒu hěn duō guójiā.|Trên thế giới có rất nhiều quốc gia.
+国家|你的国家冬天冷吗？|Nǐ de guójiā dōngtiān lěng ma?|Mùa đông ở nước bạn có lạnh không?
+下雪|北京的冬天经常下雪。|Běijīng de dōngtiān jīngcháng xià xuě.|Mùa đông Bắc Kinh thường có tuyết.
+雪|冬天的雪很漂亮。|Dōngtiān de xuě hěn piàoliang.|Tuyết mùa đông rất đẹp.`.split('\n').forEach(l=>{const[k,...r]=l.split('|');EX[k]=r});
+return{zh:'今天比昨天冷多了',py:'Jīntiān bǐ zuótiān lěng duō le',tt:'今天比昨天冷多了',ttl:`<ruby>第<rt>Dì</rt></ruby><ruby>8<rt>&nbsp;</rt></ruby><ruby>课<rt>kè</rt></ruby> <ruby>今<rt>Jīn</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>比<rt>bǐ</rt></ruby><ruby>昨<rt>zuó</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>冷<rt>lěng</rt></ruby><ruby>多<rt>duō</rt></ruby><ruby>了<rt>le</rt></ruby>`,vi:'Bài 8: Hôm nay lạnh hơn hôm qua nhiều',goals:`
+<li>Hỏi và nói về thời tiết, khí hậu và nhiệt độ: [季节 / 天气] + 怎么样？ 最高 / 最低气温 + 数 + 度.</li>
+<li>Miêu tả mức độ của thời tiết: 挺 + Adj + 的.</li>
+<li>Nói về sự việc xảy ra lần nữa và sự thay đổi sắp xảy ra: 又 + V + 了; 快 + V / Adj / N + 了.</li>
+<li>Diễn tả sự tiếp diễn của trạng thái và hành động đang diễn ra: V + 着 (+N); 正 + VP + 呢.</li>
+<li>So sánh: (a + Adj，) b + 更 + Adj; a 跟 b + (不) 一样; a 比 b + Adj + 多了 / 一点儿 / [số lượng].</li>
+<li>Biểu thị số lượng ước chừng: 数 (+量) + 左右; hai số liền nhau + 量.</li>
+<li>Suy đoán do lo lắng hoặc nghi ngờ: 不会……吧？</li>`,V,F,G,GA,GB,GC,RD,RP,LI,S,EX}})();
+DATA['1.3'].PH=phd(`又买衣服了|yòu mǎi yīfu le|lại mua quần áo rồi
+刮风了|guā fēng le|có gió rồi
+刮大风|guā dà fēng|gió thổi mạnh
+大风|dà fēng|gió lớn
+风很大|fēng hěn dà|gió rất lớn
+咱们走吧|zánmen zǒu ba|chúng ta đi thôi
+休息一会儿|xiūxi yíhuìr|nghỉ một lát
+挺好的|tǐng hǎo de|khá tốt
+很凉快|hěn liángkuai|rất mát mẻ
+不凉快|bù liángkuai|không mát
+非常冷|fēicháng lěng|vô cùng lạnh
+不太冷|bú tài lěng|không lạnh lắm
+十度|shí dù|10 độ
+多少度|duōshao dù|bao nhiêu độ
+十度左右|shí dù zuǒyòu|khoảng 10 độ
+三十左右|sānshí zuǒyòu|khoảng 30
+秋天很舒服|qiūtiān hěn shūfu|mùa thu rất dễ chịu
+很暖和|hěn nuǎnhuo|rất ấm áp
+太暖和了|tài nuǎnhuo le|ấm quá
+白天工作|báitiān gōngzuò|làm việc ban ngày
+非常高|fēicháng gāo|vô cùng cao
+气温很高|qìwēn hěn gāo|nhiệt độ rất cao
+最高气温|zuì gāo qìwēn|nhiệt độ cao nhất
+很低|hěn dī|rất thấp
+最低气温|zuì dī qìwēn|nhiệt độ thấp nhất
+经常去|jīngcháng qù|thường xuyên đi
+下雨了|xià yǔ le|mưa rồi
+没下雨|méi xià yǔ|chưa mưa
+下雨|xià yǔ|mưa
+下雪|xià xuě|có tuyết rơi
+大雨|dà yǔ|mưa lớn
+小雨|xiǎo yǔ|mưa nhỏ
+好天气|hǎo tiānqì|thời tiết đẹp
+天气真好|tiānqì zhēn hǎo|thời tiết thật đẹp
+怎么不去了|zěnme bú qù le|sao lại không đi nữa
+更辣|gèng là|cay hơn
+更暖和|gèng nuǎnhuo|ấm hơn
+可能不太冷|kěnéng bú tài lěng|có thể không lạnh lắm
+快下课了|kuài xiàkè le|sắp tan học rồi
+快十二点了|kuài shí’èr diǎn le|sắp 12 giờ rồi
+阴天不舒服|yīntiān bù shūfu|trời âm u thì khó chịu
+天阴了|tiān yīn le|trời âm u rồi
+天气预报|tiānqì yùbào|dự báo thời tiết
+晴天很舒服|qíngtiān hěn shūfu|ngày nắng rất dễ chịu
+天晴了|tiān qíng le|trời nắng rồi
+零下一度|língxià yí dù|âm 1 độ
+哈哈大笑|hāhā dà xiào|cười ha hả
+正吃着|zhèng chīzhe|đang ăn
+正下着雨|zhèng xiàzhe yǔ|đang mưa
+发照片|fā zhàopiàn|gửi ảnh
+正上课呢|zhèng shàngkè ne|đang học đấy
+跟春天一样|gēn chūntiān yíyàng|giống mùa xuân
+一样的时间|yíyàng de shíjiān|cùng một thời gian
+冰块儿|bīngkuàir|viên đá
+冰咖啡|bīng kāfēi|cà phê đá
+非常热|fēicháng rè|vô cùng nóng
+夏天热|xiàtiān rè|mùa hè nóng
+春天温暖|chūntiān wēnnuǎn|mùa xuân ấm áp
+冬天冷|dōngtiān lěng|mùa đông lạnh
+特别凉快|tèbié liángkuai|đặc biệt mát mẻ
+特别好吃|tèbié hǎochī|đặc biệt ngon
+先看看菜单|xiān kànkan càidān|xem thực đơn trước
+带书|dài shū|mang sách
+带着用的东西|dàizhe yòng de dōngxi|mang theo đồ dùng
+雨伞|yǔsǎn|ô che mưa
+打伞|dǎ sǎn|che ô
+外面的人|wàimiàn de rén|người ở bên ngoài
+去外面|qù wàimiàn|ra bên ngoài
+坐着|zuòzhe|đang ngồi
+下着雨|xiàzhe yǔ|đang mưa
+戴帽子|dài màozi|đội mũ
+上网看电影|shàngwǎng kàn diànyǐng|lên mạng xem phim
+在网上|zài wǎng shang|trên mạng
+今天比昨天冷一点儿。|jīntiān bǐ zuótiān lěng yìdiǎnr.|hôm nay lạnh hơn hôm qua một chút.
+比如在秋天|bǐrú zài qiūtiān|ví dụ vào mùa thu
+世界上|shìjiè shàng|trên thế giới
+每个国家|měi gè guójiā|mỗi quốc gia
+我的国家|wǒ de guójiā|đất nước của tôi
+昨天下雪了|zuótiān xià xuě le|hôm qua có tuyết
+大雪|dà xuě|tuyết lớn
+小雪|xiǎo xuě|tuyết nhỏ
+雪人|xuěrén|người tuyết`);
 const HZT=/[\u2e80-\u9fff\u3000-\u303f\uff00-\uffef\u2014\u2026]/,HZG=new RegExp(HZT.source+'+','g'),HZX='.hanzi,script,style,textarea';
 function hzNode(t){const s=t.nodeValue;if(!HZT.test(s))return;const f=document.createDocumentFragment();let k=0,m;HZG.lastIndex=0;
  while((m=HZG.exec(s))){if(m.index>k)f.append(s.slice(k,m.index));const e=document.createElement('span');e.className='hanzi';e.textContent=m[0];f.append(e);k=m.index+m[0].length}
